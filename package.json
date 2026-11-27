@@ -1,0 +1,54 @@
+{
+  "name": "eldo",
+  "version": "1.0.0",
+  "description": "ELDO — The Browser for AI Agents. Open-source hub, zero-dep CLI installer for 14 AI Employees, and local Control Plane SDK by CONNECT AI LAB.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://eldobrowser.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wonseokjung/eldo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wonseokjung/eldo/issues"
+  },
+  "keywords": [
+    "eldo",
+    "ai-browser",
+    "ai-agents",
+    "autonomous-company",
+    "ai-native",
+    "agent-skills",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "codex",
+    "mcp",
+    "connect-ai-lab"
+  ],
+  "bin": {
+    "eldo": "bin/eldo.mjs"
+  },
+  "exports": {
+    ".": "./sdk/eldo-client.mjs",
+    "./sdk": "./sdk/eldo-client.mjs",
+    "./registry": "./registry/employees.json"
+  },
+  "files": [
+    "bin/",
+    "sdk/",
+    "registry/",
+    "skills/",
+    "docs/",
+    "README.md",
+    "README.ko.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/eldo.test.mjs"
+  }
+}

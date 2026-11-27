@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1120" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D0B09"/>
+      <stop offset="55%" stop-color="#14100B"/>
+      <stop offset="100%" stop-color="#090807"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4CE86"/>
+      <stop offset="100%" stop-color="#D6892A"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D6892A" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#F4CE86" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#D6892A" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="380" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1118" height="378" rx="19" stroke="#D6892A" stroke-opacity="0.28" stroke-width="1.2"/>
+
+  <!-- Header label -->
+  <text x="560" y="42" text-anchor="middle" fill="#F4CE86" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11" font-weight="700" letter-spacing="4">◆ AUTONOMOUS COMPANY ARCHITECTURE</text>
+
+  <!-- Node 1: Your Coding Agent -->
+  <rect x="44" y="88" width="276" height="224" rx="16" fill="#171411" stroke="#3B3126" stroke-width="1.2"/>
+  <text x="68" y="122" fill="#D6892A" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.5">01 · BRAIN</text>
+  <text x="68" y="150" fill="#FFFFFF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="19" font-weight="700">Your AI Agent</text>
+  <text x="68" y="176" fill="#A99E90" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13">Claude Code · Antigravity</text>
+  <text x="68" y="196" fill="#A99E90" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13">Cursor · Codex · Connect AI</text>
+  <rect x="68" y="224" width="228" height="34" rx="8" fill="#0C0A08" stroke="#D6892A" stroke-opacity="0.35"/>
+  <text x="182" y="246" text-anchor="middle" fill="#F4CE86" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5">npx github:wonseokjung/eldo</text>
+  <text x="68" y="286" fill="#7D7265" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11.5">Local token-gated SDK · 127.0.0.1</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="320" y1="200" x2="388" y2="200" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="5 5"/>
+  <polygon points="388,195 398,200 388,205" fill="#F4CE86"/>
+
+  <!-- Node 2: ELDO Browser (Centerpiece) -->
+  <rect x="400" y="74" width="320" height="252" rx="18" fill="#18120B" stroke="url(#goldGrad)" stroke-width="1.8"/>
+  <rect x="400" y="74" width="320" height="36" rx="18" fill="#0B0907"/>
+  <rect x="400" y="96" width="320" height="14" fill="#0B0907"/>
+  <line x1="400" y1="110" x2="720" y2="110" stroke="#D6892A" stroke-opacity="0.6" stroke-width="1.2"/>
+  <circle cx="422" cy="92" r="4.5" fill="#FF5F56"/>
+  <circle cx="437" cy="92" r="4.5" fill="#FFBD2E"/>
+  <circle cx="452" cy="92" r="4.5" fill="#27C93F"/>
+  <text x="560" y="96" text-anchor="middle" fill="#F4CE86" font-family="Georgia,serif" font-size="12" letter-spacing="3.5">ELDO</text>
+
+  <text x="560" y="148" text-anchor="middle" fill="#FFFFFF" font-family="Georgia,serif" font-size="30" letter-spacing="4">ELDO</text>
+  <text x="560" y="172" text-anchor="middle" fill="#F4CE86" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13" font-weight="600">The Browser for AI Agents</text>
+
+  <rect x="424" y="192" width="272" height="30" rx="8" fill="#FFFFFF" fill-opacity="0.06"/>
+  <text x="560" y="211" text-anchor="middle" fill="#EFE7DA" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12">One Login · Shared Auth · Separate Tabs</text>
+
+  <rect x="424" y="232" width="272" height="30" rx="8" fill="#D6892A" fill-opacity="0.16" stroke="#D6892A" stroke-opacity="0.45"/>
+  <text x="560" y="251" text-anchor="middle" fill="#F4CE86" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12" font-weight="600">Human-in-the-Loop for 2FA &amp; Checkout</text>
+
+  <text x="560" y="298" text-anchor="middle" fill="#A99E90" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5">eldobrowser.com · macOS &amp; Windows</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="720" y1="200" x2="788" y2="200" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="5 5"/>
+  <polygon points="788,195 798,200 788,205" fill="#F4CE86"/>
+
+  <!-- Node 3: 14 Open-Source AI Employees -->
+  <rect x="800" y="88" width="276" height="224" rx="16" fill="#171411" stroke="#3B3126" stroke-width="1.2"/>
+  <text x="824" y="122" fill="#D6892A" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" letter-spacing="1.5">03 · WORKFORCE (MIT)</text>
+  <text x="824" y="150" fill="#FFFFFF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="19" font-weight="700">14 AI Employees</text>
+  <text x="824" y="180" fill="#E6DAC8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12.5">• HQ · Developer · Tax &amp; Hometax</text>
+  <text x="824" y="202" fill="#E6DAC8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12.5">• 24/7 Marketer · Writer · Analyst</text>
+  <text x="824" y="224" fill="#A99E90" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12.5">• Slides · 3D Web · Motion · Video</text>
+  <text x="824" y="246" fill="#A99E90" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12.5">• WebXR · Image · Product · Localizer</text>
+  <text x="824" y="286" fill="#F4CE86" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11.5" font-weight="600">100% Open Source · Community PRs Welcome</text>
+</svg>
