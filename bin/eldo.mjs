@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /**
- * ELDO CLI — Open-Source Hub for The Trustworthy AI Agent Browser & 14 AI Employees.
- * Zero external npm dependencies · Node.js 20+
+ * ELDO CLI — One Human. A Full Company. On Autopilot.
+ * Open-Source Hub for ELDO & 14 AI Employees · Zero external npm dependencies · Node.js 20+
  *
  * Usage:
- *   npx eldo-ai                          Show ELDO status & all 14 AI Employees
- *   npx eldo-ai list [--json]            List every employee & companion tool
- *   npx eldo-ai info <id> [--json]       Show verified prompts, repo & install cmd
- *   npx eldo-ai prompts [--ready]        Print ready-to-paste trigger prompts
- *   npx eldo-ai teams                    List curated Autonomous Company teams
- *   npx eldo-ai hire <ids|team>          Hire AI employees (--dry-run | --yes)
- *   npx eldo-ai doctor [--json]          Inspect ELDO browser, agents & skills
- *   npx eldo-ai download [--open]        Get macOS / Windows ELDO installers
+ *   npx github:wonseokjung/eldo                          Show ELDO status & all 14 AI Employees
+ *   npx github:wonseokjung/eldo list [--json]            List every employee & companion tool
+ *   npx github:wonseokjung/eldo info <id> [--json]       Show verified prompts, repo & install cmd
+ *   npx github:wonseokjung/eldo prompts [--ready]        Print ready-to-paste trigger prompts
+ *   npx github:wonseokjung/eldo teams                    List curated Autonomous Company teams
+ *   npx github:wonseokjung/eldo hire <ids|team>          Hire AI employees (--dry-run | --yes)
+ *   npx github:wonseokjung/eldo doctor [--json]          Inspect ELDO browser, agents & skills
+ *   npx github:wonseokjung/eldo download [--open]        Get macOS / Windows ELDO installers
  */
 import { readFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -23,7 +23,7 @@ import { discoverEldo, resolveEldoHome } from "../sdk/eldo-client.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PKG = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const REG = JSON.parse(readFileSync(join(ROOT, "registry", "employees.json"), "utf8"));
-const CLI_CMD = PKG.name === "eldo" ? "npx github:wonseokjung/eldo" : `npx ${PKG.name}`;
+const CLI_CMD = process.env.ELDO_CLI_CMD || "npx github:wonseokjung/eldo";
 
 const useColor = !process.env.NO_COLOR && (Boolean(process.stdout.isTTY) || process.env.FORCE_COLOR === "1");
 const rgb = (r, g, b) => (s) => (useColor ? `\x1b[38;2;${r};${g};${b}m${s}\x1b[0m` : String(s));
@@ -164,7 +164,7 @@ function heroBanner({ browser = null, dirs = null, installedCount = null } = {})
       : existsSync(resolveEldoHome())
         ? `${darkPill(" ◐ INSTALLED ")}  ${dim("stopped — launch ELDO.app")}`
         : `${darkPill(" ○ GET ELDO ")}  ${goldHi("https://eldobrowser.com")}`
-    : `${gold("◆")} ${soft("100% Local · No Secrets · Isolated Gold Spaces")}`;
+    : `${gold("◆")} ${soft("On-Device Sessions · Isolated Gold Spaces · You Hold the Keys")}`;
 
   const crewStatus = installedCount !== null
     ? `${progressBar(installedCount, REG.employees.length, 14)}  ${bold(ok(`${installedCount}`))} ${dim(`/ ${REG.employees.length} ready`)}`
@@ -479,7 +479,7 @@ function cmdDoctor() {
 
 function cmdDownload() {
   header();
-  console.log(sectionHeader("DOWNLOAD ELDO — THE TRUSTWORTHY AI AGENT BROWSER", { accent: true }));
+  console.log(sectionHeader("DOWNLOAD ELDO — ONE HUMAN. A FULL COMPANY. ON AUTOPILOT.", { accent: true }));
   console.log(railLine(`${padRight(bold(white("Website")), 24)} ${goldHi(REG.website)}`, { accent: true }));
   console.log(railLine(`${padRight(bold(white("macOS (Apple Silicon)")), 24)} ${pearl(REG.downloads.macosArm64)}  ${ok("Apple Notarized")}`, { accent: true }));
   console.log(railLine(`${padRight(bold(white("macOS (Intel)")), 24)} ${pearl(REG.downloads.macosX64)}  ${ok("Apple Notarized")}`, { accent: true }));
