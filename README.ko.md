@@ -41,7 +41,7 @@
   <img src="docs/ecosystem-diagram.svg" alt="ELDO 자율 회사 아키텍처" width="100%" />
 </p>
 
-- **ELDO 데스크톱 브라우저 ([eldobrowser.com](https://eldobrowser.com))** — macOS(Apple 공식 공증 `.dmg`) · Windows(`.exe`) 무료 다운로드. 평소에는 눈이 편안한 갤러리 화이트, 상단은 매트 블랙 × 샴페인 골드 크라운.
+- **ELDO 데스크톱 브라우저 ([eldobrowser.com](https://eldobrowser.com))** — macOS(Apple 공식 공증 `.dmg`) · Windows(`.exe`) 무료 다운로드. 옵시디언 블랙 × 샴페인 골드 플래그십 UI, 황금 테두리 격리 에이전트 공간, 원클릭 핸드오프.
 - **이 저장소 (`wonseokjung/eldo`, MIT)** — **14명의 오픈소스 AI 직원** 통합 레지스트리, 외부 의존성 0개 원클릭 채용 CLI(`npx github:wonseokjung/eldo`), 공개 에이전트 스킬 및 로컬 Control Plane SDK.
 
 ---

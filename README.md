@@ -50,7 +50,7 @@
   <img src="docs/ecosystem-diagram.svg" alt="ELDO Autonomous Company Architecture" width="100%" />
 </p>
 
-- **ELDO Desktop Browser ([eldobrowser.com](https://eldobrowser.com))** — Free macOS (Apple Notarized `.dmg`) & Windows (`.exe`) browser designed for AI agents. Gallery White daily canvas, Matte Black × Champagne Gold crown, isolated agent windows, and one-click human hand-off.
+- **ELDO Desktop Browser ([eldobrowser.com](https://eldobrowser.com))** — Free macOS (Apple Notarized `.dmg`) & Windows (`.exe`) browser designed for AI agents. Obsidian Black × Champagne Gold flagship interface, isolated gold-framed agent windows, and one-click human hand-off.
 - **This Repository (`wonseokjung/eldo`, MIT)** — The open-source viral hub: unified registry of all **14 AI Employees**, zero-dependency CLI installer (`npx github:wonseokjung/eldo`), public `SKILL.md`, and local HTTP/SSE Control Plane SDK.
 
 ---
