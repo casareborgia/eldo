@@ -101,7 +101,7 @@ ELDO Desktop Browser automatically detects your installed skills **read-only** a
 | ID | AI Employee | Version | What It Does | Direct Command |
 | :--- | :--- | :---: | :--- | :--- |
 | `slides` | [**AI Presentation Slides**](https://github.com/wonseokjung/connect-ai-slides-web) | `0.6.0` | Notes or old PPT → motion-first 3D web deck & real PowerPoint (`.pptx`) | `npx github:wonseokjung/connect-ai-slides-web install-skill` |
-| `three` | [**AI 3D Web Studio**](https://github.com/wonseokjung/connect-ai-three) | `0.4.0` | One spec → interactive Three.js web scene & frame-exact film | `npx github:wonseokjung/connect-ai-three` |
+| `three` | [**AI 3D Web Studio**](https://github.com/wonseokjung/connect-ai-three) | `0.5.0` | One spec → interactive Three.js web scene & frame-exact film (13 MIT examples) | `npx github:wonseokjung/connect-ai-three` |
 | `motion` | [**AI Motion Graphics**](https://github.com/wonseokjung/connect-ai-motion) | `0.3.1` | Script to 16:9 & 9:16 motion graphics video (83 scenes, zero footage) | `npx github:wonseokjung/connect-ai-motion install-skill` |
 | `video-motion` | [**AI Video Motion Editor**](https://github.com/wonseokjung/connect-ai-video-motion) | `0.3.1` | 80 body-aware motion graphics around talking-head video (never covers face) | `npx github:wonseokjung/connect-ai-video-motion install-skill` |
 | `xr` | [**AI WebXR Builder**](https://github.com/wonseokjung/connect-ai-xr) | `0.1.0` | Passthrough AR & VR WebXR apps for Meta Quest 3/3S, Quest 2 & desktop | `npx github:wonseokjung/connect-ai-xr install-skill` |

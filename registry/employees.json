@@ -225,7 +225,7 @@
       "usesBrowser": false,
       "repo": "wonseokjung/connect-ai-three",
       "url": "https://github.com/wonseokjung/connect-ai-three",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "skillName": "connect-ai-three",
       "skillAliases": ["connect-ai-three"],
       "install": ["npx", "github:wonseokjung/connect-ai-three"],

@@ -91,7 +91,7 @@ ELDO 데스크톱 브라우저는 내 PC에 설치된 스킬을 **읽기 전용(
 | ID | AI 직원 | 버전 | 하는 일 | 개별 설치 명령 |
 | :--- | :--- | :---: | :--- | :--- |
 | `slides` | [**AI 발표 자료 직원 (5강)**](https://github.com/wonseokjung/connect-ai-slides-web) | `0.6.0` | 메모·기존 PPT를 3D 모션 웹 슬라이드와 실제 파워포인트(`.pptx`)로 제작 | `npx github:wonseokjung/connect-ai-slides-web install-skill` |
-| `three` | [**AI 3D 웹 직원 (4강)**](https://github.com/wonseokjung/connect-ai-three) | `0.4.0` | 말 한마디로 Three.js 3D 웹과 프레임 정확 영상까지 동시 생성 | `npx github:wonseokjung/connect-ai-three` |
+| `three` | [**AI 3D 웹 직원 (4강)**](https://github.com/wonseokjung/connect-ai-three) | `0.5.0` | 말 한마디로 Three.js 3D 웹과 프레임 정확 영상까지 동시 생성 (MIT 예제 13종) | `npx github:wonseokjung/connect-ai-three` |
 | `motion` | [**AI 모션그래픽 직원 (3강)**](https://github.com/wonseokjung/connect-ai-motion) | `0.3.1` | 촬영 없이 83종 씬 카탈로그로 16:9 · 9:16 모션그래픽 영상 | `npx github:wonseokjung/connect-ai-motion install-skill` |
 | `video-motion` | [**AI 영상 편집 직원 (2강)**](https://github.com/wonseokjung/connect-ai-video-motion) | `0.3.1` | 얼굴·손을 피해 빈 공간에만 80종 모션그래픽을 자동 배치 | `npx github:wonseokjung/connect-ai-video-motion install-skill` |
 | `xr` | [**AI XR 직원**](https://github.com/wonseokjung/connect-ai-xr) | `0.1.0` | Meta Quest 3 패스스루 AR · VR · 웹 3D 쇼룸 제작 | `npx github:wonseokjung/connect-ai-xr install-skill` |
