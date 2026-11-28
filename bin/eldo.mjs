@@ -171,8 +171,8 @@ function heroBanner({ browser = null, dirs = null, installedCount = null } = {})
     : `${soft("14 Open-Source AI Employees")} ${dim("· Zero deps · MIT")}`;
 
   const meta = [
-    `${goldBadge(bold(" ELDO "))} ${darkPill(` v${PKG.version} `)}  ${bold(goldHi("THE TRUSTWORTHY AI AGENT BROWSER"))}`,
-    `${white("신뢰할 수 있는 AI 에이전트 브라우저")} ${dim("· by CONNECT AI LAB")}`,
+    `${goldBadge(bold(" ELDO "))} ${darkPill(` v${PKG.version} `)}  ${bold(goldHi("BUILT FOR ZERO-HUMAN COMPANIES"))}`,
+    `${white("직원 0명, 무인 AI 기업을 위한 신뢰형 브라우저")} ${dim("· CONNECT AI LAB")}`,
     `${gold("↗")} ${pearl("https://eldobrowser.com")}   ${dim("100% Local · No Secrets · Audited")}`,
     `${dim("Browser")}  ${bStatus}`,
     `${dim("Crew   ")}  ${crewStatus}`,

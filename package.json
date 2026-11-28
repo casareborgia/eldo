@@ -1,7 +1,7 @@
 {
   "name": "eldo-ai",
   "version": "1.2.0",
-  "description": "ELDO — The Trustworthy AI Agent Browser. Open-source hub, zero-dep CLI installer for 14 AI Employees, and local Control Plane SDK by CONNECT AI LAB.",
+  "description": "ELDO — The Browser Built for Zero-Human Companies. Open-source hub, zero-dep CLI for 14 AI Employees, and local Control Plane SDK by CONNECT AI LAB.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://eldobrowser.com",
