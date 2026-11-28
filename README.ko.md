@@ -1,112 +1,123 @@
 <div align="center">
 
 <a href="https://eldobrowser.com">
-  <img src="docs/hero-banner.png" alt="ELDO — The Trustworthy AI Agent Browser & 14 Open-Source AI Employees" width="100%" />
+  <img src="docs/hero-banner.png" alt="ELDO — One Human. A Full Company. On Autopilot." width="100%" />
 </a>
 
 <br />
 <br />
 
 <p>
-  <a href="https://eldobrowser.com"><img src="https://img.shields.io/badge/DOWNLOAD-ELDO_BROWSER-D6892A?style=for-the-badge&labelColor=0B0A09" alt="ELDO 다운로드" /></a>
-  <a href="https://eldobrowser.com/downloads/ELDO-macOS-arm64.dmg"><img src="https://img.shields.io/badge/macOS-Apple_공증완료-1C1917?style=for-the-badge&logo=apple&logoColor=F4CE86" alt="macOS Apple 공증 완료" /></a>
-  <a href="https://eldobrowser.com/downloads/ELDO-Windows-x64-Setup.exe"><img src="https://img.shields.io/badge/Windows-64--bit_.exe-1C1917?style=for-the-badge&logo=windows&logoColor=F4CE86" alt="Windows 64-bit" /></a>
+  <a href="https://eldobrowser.com"><img src="https://img.shields.io/badge/DOWNLOAD-ELDO-D6892A?style=for-the-badge&labelColor=0B0A09" alt="ELDO 다운로드" /></a>
+  <a href="https://eldobrowser.com/downloads/ELDO-macOS-arm64.dmg"><img src="https://img.shields.io/badge/macOS-Apple_Notarized-141210?style=for-the-badge&logo=apple&logoColor=F4CE86" alt="macOS Apple 공증" /></a>
+  <a href="https://eldobrowser.com/downloads/ELDO-Windows-x64-Setup.exe"><img src="https://img.shields.io/badge/Windows-64--bit-141210?style=for-the-badge&logo=windows&logoColor=F4CE86" alt="Windows 64-bit" /></a>
 </p>
 
 <p>
   <a href="README.md">English</a> &nbsp;·&nbsp;
   <strong>한국어</strong> &nbsp;·&nbsp;
-  <a href="https://eldobrowser.com">공식 웹사이트</a> &nbsp;·&nbsp;
-  <a href="#-14명의-오픈소스-ai-직원">14명 AI 직원</a> &nbsp;·&nbsp;
-  <a href="#-1분-시작하기">1분 시작하기</a> &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.md">기여하기</a>
+  <a href="https://eldobrowser.com">eldobrowser.com</a> &nbsp;·&nbsp;
+  <a href="https://www.youtube.com/@CONNECT-AI-LAB">CONNECT AI LAB</a>
 </p>
 
 <br />
 
-<h3>The Trustworthy AI Agent Browser — 신뢰할 수 있는 AI 에이전트 브라우저.</h3>
+<h3>사람은 단 한 명. 회사는 24시간 완전 자동화.</h3>
 
 <p>
-  대표님은 평소처럼 한 번만 로그인하세요. <b>14명의 오픈소스 AI 직원</b>이 황금 테두리 전용 작업실에서 일하고,<br />
-  인증 · 보안코드 · 결제 순간에만 대표님께 차례를 넘깁니다.
+  14명의 자율 AI 직원. 단 하나의 브라우저. <b>열쇠는 대표님 손에.</b><br />
+  <sub>Claude Code · Codex · Antigravity · Cursor · Zero npm deps · MIT</sub>
 </p>
 
 </div>
 
----
-
-## 아키텍처
-
-<p align="center">
-  <img src="docs/ecosystem-diagram.svg" alt="ELDO 자율 회사 아키텍처" width="100%" />
-</p>
-
-- **ELDO 데스크톱 브라우저 ([eldobrowser.com](https://eldobrowser.com))** — macOS(Apple 공식 공증 `.dmg`) · Windows(`.exe`) 무료 다운로드. 옵시디언 블랙 × 샴페인 골드 플래그십 UI, 황금 테두리 격리 에이전트 공간, 원클릭 핸드오프.
-- **이 저장소 (`wonseokjung/eldo`, MIT · npm: `eldo-ai`)** — **14명의 오픈소스 AI 직원** 통합 레지스트리, 외부 의존성 0개 원클릭 채용 CLI(`npx eldo-ai`), 공개 에이전트 스킬 및 로컬 Control Plane SDK.
-
----
-
-## 1분 시작하기
-
-Node.js 20 이상이면 별도 설치 없이 터미널 한 줄로 바로 시작합니다.
+<br />
 
 ```bash
-# 1. ELDO 브라우저 다운로드 (macOS Apple Silicon / Intel · Windows)
-#    → https://eldobrowser.com
-
-# 2. 14명 오픈소스 AI 직원 전체 목록 & 내 환경 점검
-npx eldo-ai
-
-# 3. 1인 자율 기업 필수 팀 채용 미리보기 (기본 dry-run)
-npx eldo-ai hire --team solo-founder --dry-run
-
-# 4. Claude Code · Antigravity · Cursor · Codex에 한 번에 채용
-npx eldo-ai hire --team solo-founder --yes
-
-# 5. 내 컴퓨터에 출근한 AI 직원의 검증된 실전 명령어 보기
-npx eldo-ai prompts --ready
-npx eldo-ai info marketer
+npx github:wonseokjung/eldo
 ```
 
-ELDO 데스크톱 브라우저는 내 PC에 설치된 스킬을 **읽기 전용(Read-Only)** 으로 자동 감지해 새 탭과 사이드 패널에 `● Ready` 배지로 보여 줍니다.
+<p align="center">
+  <img src="docs/cli-preview.png" alt="ELDO CLI — 14명의 오픈소스 AI 직원" width="100%" />
+</p>
 
----
+<br />
 
-## 14명의 오픈소스 AI 직원
+## 01 · Connect. &nbsp;&nbsp; 02 · Autopilot. &nbsp;&nbsp; 03 · Hold the Keys.
 
-### 브라우저 연동 실무 직원 & 자율 회사 본사 (7명) — Works with ELDO
+| | |
+| :--- | :--- |
+| **골드 전용 작업 공간** | AI 직원은 별도 황금 프레임 창에서만 일합니다. 사람 탭은 절대 건드리지 않습니다. |
+| **비밀번호·결제 원천 차단** | 인증·2FA·결제 순간엔 자동으로 멈춰 대표님께 제어권을 넘깁니다. |
+| **내 PC 전용 세션** | 쿠키와 로그인 정보는 외부 서버로 나가지 않고 내 컴퓨터(`127.0.0.1`) 안에서만 유지됩니다. |
 
-| ID | AI 직원 | 버전 | 하는 일 | 개별 설치 명령 |
-| :--- | :--- | :---: | :--- | :--- |
-| `hq` | [**AI 자율 회사 본사**](https://github.com/wonseokjung/connect-ai-autonomous-company) | `2.0.0` | 삶 · AI 직원 · 오토메이션 · 브라우저를 잇는 로컬 자율 회사 OS | `npx github:wonseokjung/connect-ai-autonomous-company` |
-| `developer` | [**AI 개발 직원**](https://github.com/wonseokjung/connect-ai-developer) | `0.3.0` | 결제(토스·스트라이프 등) · DB · GitHub · 배포 · 주간 점검 | `npx github:wonseokjung/connect-ai-developer install-skill` |
-| `accountant` | [**AI 세무 직원**](https://github.com/wonseokjung/connect-ai-accountant) | `0.4.0` | 홈택스 · 카드 · 이메일 영수증을 로그인된 브라우저에서 자동 수집 | `npx github:wonseokjung/connect-ai-accountant install-skill` |
-| `marketer` | [**AI 마케터 직원**](https://github.com/wonseokjung/connect-ai-marketer) | `0.1.0` | 유튜브 스튜디오 · X · 쓰레드 · 인스타 24시간 8인 마케팅 팀 | `npx github:wonseokjung/connect-ai-marketer setup` |
-| `writer` | [**AI 글쓰기 직원**](https://github.com/wonseokjung/connect-ai-writer) | `0.3.1` | 트렌드 · 팩트체크 · 내 말투 그대로 블로그/쓰레드/뉴스레터 초안 | `npx github:wonseokjung/connect-ai-writer install-skill` |
-| `analyst` | [**AI 사업 분석 직원**](https://github.com/wonseokjung/reversebusiness) | `0.6.0` | 사업 URL 하나로 수익 구조 해부 및 내 제품 버전 기획 | `npx github:wonseokjung/reversebusiness` |
-| `image` | [**AI 이미지 직원**](https://github.com/wonseokjung/connect-ai-image) | `0.1.0` | 로컬 ComfyUI + FLUX 무료 우선 · 브라우저 Gemini/ChatGPT 이미지 일괄 제작 | `npx github:wonseokjung/connect-ai-image install-skill` |
+<br />
 
-### 크리에이티브 · 영상 · 3D · 글로벌 스튜디오 (7명)
+## 14 Agents · One Browser
 
-| ID | AI 직원 | 버전 | 하는 일 | 개별 설치 명령 |
-| :--- | :--- | :---: | :--- | :--- |
-| `slides` | [**AI 발표 자료 직원 (5강)**](https://github.com/wonseokjung/connect-ai-slides-web) | `0.6.0` | 메모·기존 PPT를 3D 모션 웹 슬라이드와 실제 파워포인트(`.pptx`)로 제작 | `npx github:wonseokjung/connect-ai-slides-web install-skill` |
-| `three` | [**AI 3D 웹 직원 (4강)**](https://github.com/wonseokjung/connect-ai-three) | `0.5.0` | 말 한마디로 Three.js 3D 웹과 프레임 정확 영상까지 동시 생성 (MIT 예제 13종) | `npx github:wonseokjung/connect-ai-three` |
-| `motion` | [**AI 모션그래픽 직원 (3강)**](https://github.com/wonseokjung/connect-ai-motion) | `0.3.1` | 촬영 없이 83종 씬 카탈로그로 16:9 · 9:16 모션그래픽 영상 | `npx github:wonseokjung/connect-ai-motion install-skill` |
-| `video-motion` | [**AI 영상 편집 직원 (2강)**](https://github.com/wonseokjung/connect-ai-video-motion) | `0.3.1` | 얼굴·손을 피해 빈 공간에만 80종 모션그래픽을 자동 배치 | `npx github:wonseokjung/connect-ai-video-motion install-skill` |
-| `xr` | [**AI XR 직원**](https://github.com/wonseokjung/connect-ai-xr) | `0.1.0` | Meta Quest 3 패스스루 AR · VR · 웹 3D 쇼룸 제작 | `npx github:wonseokjung/connect-ai-xr install-skill` |
-| `product-photo` | [**AI 상품 사진 직원**](https://github.com/wonseokjung/connect-ai-product-photo) | `0.1.0` | 폰 사진 → 원본 라벨은 그대로 유지한 스튜디오 상품컷 완성 | `npx github:wonseokjung/connect-ai-product-photo install-skill` |
-| `localizer` | [**AI 번역 직원**](https://github.com/wonseokjung/connect-ai-localizer) | `0.1.0` | 단순 번역이 아닌 영어·일본어·스페인어 네이티브 현지화 | `npx github:wonseokjung/connect-ai-localizer install-skill` |
+### 실무 & 본사 (7) — `Works with ELDO`
 
-### 함께 공개된 오픈소스 도구
+| ID | AI 직원 | 역할 |
+| :--- | :--- | :--- |
+| `hq` | [**Autonomous HQ**](https://github.com/wonseokjung/connect-ai-autonomous-company) | AI 직원 · 오토메이션 · ELDO 통합 본사 OS |
+| `developer` | [**AI Developer**](https://github.com/wonseokjung/connect-ai-developer) | 결제(토스·스트라이프 등) · DB · GitHub · 라이브 배포 |
+| `accountant` | [**Tax & Hometax**](https://github.com/wonseokjung/connect-ai-accountant) | 홈택스 · 카드 · 영수증 자동 수집 |
+| `marketer` | [**24/7 Marketer**](https://github.com/wonseokjung/connect-ai-marketer) | 유튜브 스튜디오 · X · 쓰레드 · 인스타 8인 마케팅 팀 |
+| `writer` | [**Autonomous Writer**](https://github.com/wonseokjung/connect-ai-writer) | 트렌드 · 팩트체크 · 내 말투 초안 자동 저장 |
+| `analyst` | [**Biz Analyst**](https://github.com/wonseokjung/reversebusiness) | URL 하나로 사업 구조 해부 및 내 버전 기획 |
+| `image` | [**AI Image**](https://github.com/wonseokjung/connect-ai-image) | 로컬 ComfyUI + FLUX · 브라우저 이미지 스튜디오 |
 
-- [**connect-ai**](https://github.com/wonseokjung/connect-ai) — Ollama 기반 100% 로컬 오프라인 AI 코딩 에이전트 (VS Code · Cursor · Antigravity)
-- [**blender-mcp-vibecoding**](https://github.com/wonseokjung/blender-mcp-vibecoding) — 블렌더 MCP 3D 바이브코딩 튜토리얼 및 실습 모델
+### 크리에이티브 & 스튜디오 (7)
 
----
+| ID | AI 직원 | 역할 |
+| :--- | :--- | :--- |
+| `slides` | [**Slide Deck**](https://github.com/wonseokjung/connect-ai-slides-web) | 3D 모션 웹 슬라이드 & 실제 파워포인트(`.pptx`) |
+| `three` | [**3D Web**](https://github.com/wonseokjung/connect-ai-three) | Three.js 인터랙티브 3D 웹 & 영상 생성 |
+| `motion` | [**Motion Graphics**](https://github.com/wonseokjung/connect-ai-motion) | 촬영 없이 83종 씬으로 16:9 · 9:16 모션 영상 |
+| `video-motion` | [**Video Motion**](https://github.com/wonseokjung/connect-ai-video-motion) | 얼굴·손을 피해 빈 공간에만 80종 그래픽 배치 |
+| `xr` | [**WebXR**](https://github.com/wonseokjung/connect-ai-xr) | Meta Quest 패스스루 AR · VR 쇼룸 |
+| `product-photo` | [**Product Photo**](https://github.com/wonseokjung/connect-ai-product-photo) | 폰 사진 → 원본 라벨 유지 스튜디오 상품컷 |
+| `localizer` | [**Localizer**](https://github.com/wonseokjung/connect-ai-localizer) | 영어 · 일본어 · 스페인어 네이티브 현지화 |
 
-## CONNECT AI LAB
+<br />
 
-- **ELDO 공식 사이트**: [https://eldobrowser.com](https://eldobrowser.com)
-- **YouTube**: [@CONNECT-AI-LAB](https://www.youtube.com/@CONNECT-AI-LAB)
-- **강의 & 커뮤니티**: [AI City Builders](https://www.aicitybuilders.com)
+<details>
+<summary><b>팀 채용 명령어 &amp; 실전 프롬프트</b></summary>
+
+<br />
+
+```bash
+# 1인 기업 핵심 팀 채용 미리보기 (기본 dry-run)
+npx github:wonseokjung/eldo hire --team solo-founder --dry-run
+
+# Claude Code · Antigravity · Codex · Cursor에 바로 채용
+npx github:wonseokjung/eldo hire --team solo-founder --yes
+npx github:wonseokjung/eldo hire --team browser-crew --yes
+npx github:wonseokjung/eldo hire --all --yes
+
+# 출근한 AI 직원의 검증된 프롬프트 확인
+npx github:wonseokjung/eldo prompts --ready
+npx github:wonseokjung/eldo info marketer
+```
+
+</details>
+
+<details>
+<summary><b>아키텍처 &amp; 함께 공개된 도구</b></summary>
+
+<br />
+
+<p align="center">
+  <img src="docs/ecosystem-diagram.svg" alt="ELDO 아키텍처" width="100%" />
+</p>
+
+- [**connect-ai**](https://github.com/wonseokjung/connect-ai) — Ollama 기반 로컬 오프라인 AI 코딩 에이전트
+- [**blender-mcp-vibecoding**](https://github.com/wonseokjung/blender-mcp-vibecoding) — 블렌더 MCP 3D 바이브코딩
+
+</details>
+
+<br />
+
+<div align="center">
+  <sub><b>ELDO</b> · Crafted by <a href="https://www.youtube.com/@CONNECT-AI-LAB">CONNECT AI LAB</a> &amp; <a href="https://www.aicitybuilders.com">AI City Builders</a> · <a href="CONTRIBUTING.md">기여하기</a> · <a href="LICENSE">MIT</a></sub>
+</div>
