@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /**
- * ELDO CLI — Open-Source Hub for The Browser for AI Agents & 14 AI Employees.
+ * ELDO CLI — Open-Source Hub for The Trustworthy AI Agent Browser & 14 AI Employees.
  * Zero external npm dependencies · Node.js 20+
  *
  * Usage:
- *   npx github:wonseokjung/eldo                     Show ELDO status & all 14 AI Employees
- *   npx github:wonseokjung/eldo list [--json]       List every employee & companion tool
- *   npx github:wonseokjung/eldo info <id> [--json]  Show verified prompts, repo & install cmd
- *   npx github:wonseokjung/eldo prompts [--ready]   Print ready-to-paste trigger prompts
- *   npx github:wonseokjung/eldo teams               List curated Autonomous Company teams
- *   npx github:wonseokjung/eldo hire <ids|team>     Hire AI employees (--dry-run | --yes)
- *   npx github:wonseokjung/eldo doctor [--json]     Inspect ELDO browser, agents & skills
- *   npx github:wonseokjung/eldo download [--open]   Get macOS / Windows ELDO installers
+ *   npx eldo-ai                          Show ELDO status & all 14 AI Employees
+ *   npx eldo-ai list [--json]            List every employee & companion tool
+ *   npx eldo-ai info <id> [--json]       Show verified prompts, repo & install cmd
+ *   npx eldo-ai prompts [--ready]        Print ready-to-paste trigger prompts
+ *   npx eldo-ai teams                    List curated Autonomous Company teams
+ *   npx eldo-ai hire <ids|team>          Hire AI employees (--dry-run | --yes)
+ *   npx eldo-ai doctor [--json]          Inspect ELDO browser, agents & skills
+ *   npx eldo-ai download [--open]        Get macOS / Windows ELDO installers
  */
 import { readFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -23,13 +23,94 @@ import { discoverEldo, resolveEldoHome } from "../sdk/eldo-client.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PKG = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const REG = JSON.parse(readFileSync(join(ROOT, "registry", "employees.json"), "utf8"));
+const CLI_CMD = PKG.name === "eldo" ? "npx github:wonseokjung/eldo" : `npx ${PKG.name}`;
 
-const tty = Boolean(process.stdout.isTTY);
-const gold = (s) => (tty ? `\x1b[38;2;231;183;102m${s}\x1b[0m` : s);
-const amber = (s) => (tty ? `\x1b[38;2;214;137;42m${s}\x1b[0m` : s);
-const bold = (s) => (tty ? `\x1b[1m${s}\x1b[0m` : s);
-const dim = (s) => (tty ? `\x1b[2m${s}\x1b[0m` : s);
-const ok = (s) => (tty ? `\x1b[38;2;52;211;153m${s}\x1b[0m` : s);
+const useColor = !process.env.NO_COLOR && (Boolean(process.stdout.isTTY) || process.env.FORCE_COLOR === "1");
+const rgb = (r, g, b) => (s) => (useColor ? `\x1b[38;2;${r};${g};${b}m${s}\x1b[0m` : String(s));
+const bgRgb = (r, g, b, fg = [11, 10, 9]) => (s) =>
+  useColor ? `\x1b[48;2;${r};${g};${b}m\x1b[38;2;${fg[0]};${fg[1]};${fg[2]}m${s}\x1b[0m` : String(s);
+
+const pearl = rgb(255, 247, 232);
+const goldHi = rgb(244, 206, 134);
+const gold = rgb(231, 183, 102);
+const amber = rgb(214, 137, 42);
+const bronze = rgb(168, 104, 28);
+const rail = rgb(148, 108, 48);
+const railDim = rgb(78, 66, 48);
+const white = rgb(248, 245, 238);
+const soft = rgb(176, 170, 160);
+const dim = rgb(124, 118, 110);
+const bold = (s) => (useColor ? `\x1b[1m${s}\x1b[0m` : String(s));
+const ok = rgb(52, 211, 153);
+const goldBadge = bgRgb(235, 188, 104, [11, 10, 9]);
+const darkPill = bgRgb(38, 33, 25, [244, 206, 134]);
+const okPill = bgRgb(18, 52, 40, [82, 230, 176]);
+
+const ANSI_RE = /\x1b\[[0-9;]*m/g;
+const stripAnsi = (s) => String(s).replace(ANSI_RE, "");
+
+function charWidth(cp) {
+  if (cp === 0) return 0;
+  if (
+    (cp >= 0x1100 && cp <= 0x115f) ||
+    (cp >= 0x2e80 && cp <= 0xa4cf && cp !== 0x303f) ||
+    (cp >= 0xac00 && cp <= 0xd7a3) ||
+    (cp >= 0xf900 && cp <= 0xfaff) ||
+    (cp >= 0xfe10 && cp <= 0xfe19) ||
+    (cp >= 0xfe30 && cp <= 0xfe6f) ||
+    (cp >= 0xff00 && cp <= 0xff60) ||
+    (cp >= 0xffe0 && cp <= 0xffe6) ||
+    (cp >= 0x20000 && cp <= 0x2fffd)
+  ) return 2;
+  return 1;
+}
+
+function visLen(str) {
+  let w = 0;
+  for (const ch of stripAnsi(str)) w += charWidth(ch.codePointAt(0));
+  return w;
+}
+
+function padRight(str, width) {
+  return str + " ".repeat(Math.max(0, width - visLen(str)));
+}
+
+function truncatePlain(str, maxWidth) {
+  if (maxWidth <= 2) return "";
+  if (visLen(str) <= maxWidth) return str;
+  let w = 0;
+  let out = "";
+  for (const ch of str) {
+    const cw = charWidth(ch.codePointAt(0));
+    if (w + cw > maxWidth - 1) break;
+    out += ch;
+    w += cw;
+  }
+  return out.trimEnd() + "…";
+}
+
+function termWidth() {
+  const cols = Number(process.stdout.columns || process.env.COLUMNS || 114);
+  return Math.max(80, Math.min(cols - 4, 118));
+}
+
+function sectionHeader(title, { accent = false, tag = "" } = {}) {
+  const W = termWidth();
+  const r = accent ? rail : railDim;
+  const left = `  ${r("━━")} ${accent ? gold("◆") : dim("◆")} ${bold(white(title))} `;
+  const right = tag ? ` ${tag}` : "";
+  const fillLen = Math.max(4, W - visLen(left) - visLen(right) + 2);
+  return `${left}${r("─".repeat(fillLen))}${right}`;
+}
+
+function railLine(content, { accent = false } = {}) {
+  return `  ${accent ? rail("┃") : railDim("│")}  ${content}`;
+}
+
+function progressBar(done, total, width = 14) {
+  const filled = total > 0 ? Math.round((done / total) * width) : 0;
+  return `${ok("█".repeat(filled))}${railDim("░".repeat(Math.max(0, width - filled)))}`;
+}
 
 const args = process.argv.slice(2);
 const cmd = (args[0] && !args[0].startsWith("-")) ? args[0] : (args.includes("--list") ? "list" : args.includes("--version") || args.includes("-v") ? "version" : args.includes("--help") || args.includes("-h") ? "help" : "list");
@@ -66,11 +147,61 @@ function isSkillInstalled(empOrName, dirs) {
   return installedInAgents(empOrName, dirs).length > 0;
 }
 
+function heroBanner({ browser = null, dirs = null, installedCount = null } = {}) {
+  const W = termWidth();
+  // Clean 5-line geometric solid-block ELDO wordmark (34 cols wide, liquid champagne gold gradient)
+  const wordmark = [
+    pearl("██████  ██      ██████   ██████ "),
+    goldHi("██      ██      ██   ██ ██    ██"),
+    gold("█████   ██      ██   ██ ██    ██"),
+    amber("██      ██      ██   ██ ██    ██"),
+    bronze("██████  ███████ ██████   ██████ "),
+  ];
+
+  const bStatus = browser
+    ? browser.running
+      ? `${okPill(bold(" ● RUNNING "))}  ${soft(`127.0.0.1:${browser.port}`)} ${dim(`· ${browser.mode} mode`)}`
+      : existsSync(resolveEldoHome())
+        ? `${darkPill(" ◐ INSTALLED ")}  ${dim("stopped — launch ELDO.app")}`
+        : `${darkPill(" ○ GET ELDO ")}  ${goldHi("https://eldobrowser.com")}`
+    : `${gold("◆")} ${soft("100% Local · No Secrets · Isolated Gold Spaces")}`;
+
+  const crewStatus = installedCount !== null
+    ? `${progressBar(installedCount, REG.employees.length, 14)}  ${bold(ok(`${installedCount}`))} ${dim(`/ ${REG.employees.length} ready`)}`
+    : `${soft("14 Open-Source AI Employees")} ${dim("· Zero deps · MIT")}`;
+
+  const meta = [
+    `${goldBadge(bold(" ELDO "))} ${darkPill(` v${PKG.version} `)}  ${bold(goldHi("THE TRUSTWORTHY AI AGENT BROWSER"))}`,
+    `${white("신뢰할 수 있는 AI 에이전트 브라우저")} ${dim("· by CONNECT AI LAB")}`,
+    `${gold("↗")} ${pearl("https://eldobrowser.com")}   ${dim("100% Local · No Secrets · Audited")}`,
+    `${dim("Browser")}  ${bStatus}`,
+    `${dim("Crew   ")}  ${crewStatus}`,
+  ];
+
+  console.log("");
+  console.log(`  ${rail("━".repeat(W))}`);
+  console.log("");
+  if (W >= 94) {
+    for (let i = 0; i < wordmark.length; i++) {
+      console.log(`  ${rail("┃")}  ${wordmark[i]}    ${meta[i]}`);
+    }
+  } else {
+    for (const line of wordmark) console.log(`  ${rail("┃")}  ${line}`);
+    console.log(`  ${rail("┃")}`);
+    for (const line of meta) console.log(`  ${rail("┃")}  ${line}`);
+  }
+  if (dirs && dirs.length) {
+    console.log(`  ${rail("┃")}`);
+    const agentsStr = dirs.map((d) => pearl(d.label)).join(dim(" · "));
+    console.log(`  ${rail("┃")}  ${gold("◆")} ${dim("Connected AI Agents")}  ${agentsStr}`);
+  }
+  console.log("");
+  console.log(`  ${rail("━".repeat(W))}`);
+  console.log("");
+}
+
 function header() {
-  console.log("");
-  console.log(`  ${gold("◆")} ${bold("ELDO")} ${dim(`v${PKG.version} — The Browser for AI Agents & 14 Open-Source AI Employees`)}`);
-  console.log(`  ${dim("For AI-Native & Autonomous Companies · by CONNECT AI LAB · https://eldobrowser.com")}`);
-  console.log("");
+  heroBanner();
 }
 
 function cmdList() {
@@ -92,50 +223,56 @@ function cmdList() {
     return;
   }
 
-  header();
-  const bState = browser.running
-    ? ok(`RUNNING (127.0.0.1:${browser.port}, ${browser.mode} mode)`)
-    : existsSync(resolveEldoHome())
-      ? amber("INSTALLED (stopped — launch ELDO.app)")
-      : dim("Not installed yet → Download free at https://eldobrowser.com");
-  console.log(`  ${bold("ELDO Browser")}   ${bState}`);
-  console.log(`  ${bold("AI Agents")}      ${dirs.length ? dirs.map((d) => d.label).join(" · ") : dim("None detected yet")}`);
-  console.log(`  ${bold("Crew Ready")}     ${ok(`${installed.size} / ${REG.employees.length}`)} ${dim("installed locally")}`);
-  console.log("");
+  heroBanner({ browser, dirs, installedCount: installed.size });
 
+  const W = termWidth();
   const groups = [
-    ["browser-native", "BROWSER-POWERED AI EMPLOYEES & HQ (7) — Works with ELDO"],
-    ["studio", "CREATIVE, MEDIA & GLOBAL STUDIO EMPLOYEES (7)"],
+    ["browser-native", "BROWSER-POWERED AI EMPLOYEES & HQ (7)", darkPill(" Works with ELDO "), true],
+    ["studio", "CREATIVE, MEDIA & GLOBAL STUDIO EMPLOYEES (7)", dim("MIT Open Source"), false],
   ];
-  for (const [cat, title] of groups) {
-    console.log(`  ${gold("◆")} ${bold(title)}`);
+
+  for (const [cat, title, tag, isAccent] of groups) {
+    console.log(sectionHeader(title, { accent: isAccent, tag }));
     for (const e of REG.employees.filter((x) => x.category === cat)) {
-      const mark = installed.has(e.id) ? ok("✓") : dim("·");
-      const idCol = amber(e.id.padEnd(14));
-      const nameCol = e.name.padEnd(26);
-      const verCol = dim(`v${e.version}`.padEnd(8));
-      console.log(`    ${mark} ${idCol} ${nameCol} ${verCol} ${dim(e.summary)}`);
+      const isReady = installed.has(e.id);
+      const mark = isReady ? ok("✓") : railDim("·");
+      const idCol = padRight(isReady ? bold(goldHi(e.id)) : amber(e.id), 14);
+      const nameCol = padRight(isReady ? bold(white(e.name)) : white(e.name), 26);
+      const verCol = padRight(dim(`v${e.version}`), 7);
+      const descW = Math.max(18, W - 56);
+      const desc = soft(truncatePlain(e.summary, descW));
+      console.log(railLine(`${mark} ${idCol} ${nameCol} ${verCol} ${desc}`, { accent: isAccent }));
     }
     console.log("");
   }
 
-  console.log(`  ${gold("◆")} ${bold("COMPANION OPEN-SOURCE TOOLS (2)")}`);
+  console.log(sectionHeader("COMPANION OPEN-SOURCE TOOLS (2)"));
   for (const c of REG.companions) {
-    console.log(`    ${dim("·")} ${amber(c.id.padEnd(14))} ${c.name.padEnd(32)} ${dim(c.url)}`);
+    const idCol = padRight(amber(c.id), 14);
+    const nameCol = padRight(white(c.name), 34);
+    console.log(railLine(`${railDim("·")} ${idCol} ${nameCol} ${gold(c.url)}`));
   }
   console.log("");
-  console.log(`  ${bold("Quick Commands:")}`);
-  console.log(`    ${gold("npx github:wonseokjung/eldo hire --team solo-founder --dry-run")}   ${dim("Preview team install")}`);
-  console.log(`    ${gold("npx github:wonseokjung/eldo info marketer")}                        ${dim("Inspect repo & real prompts")}`);
-  console.log(`    ${gold("npx github:wonseokjung/eldo prompts --ready")}                      ${dim("Prompts for installed crew")}`);
-  console.log(`    ${gold("npx github:wonseokjung/eldo download")}                             ${dim("Download ELDO macOS/Win")}`);
+
+  const quick = [
+    [`${CLI_CMD} hire --team solo-founder --dry-run`, "Preview solo-founder team install"],
+    [`${CLI_CMD} info marketer`, "Inspect repo, status & verified prompts"],
+    [`${CLI_CMD} prompts --ready`, "Copy-paste prompts for installed crew"],
+    [`${CLI_CMD} download`, "Direct macOS (Notarized) & Windows links"],
+  ];
+  const cmdW = Math.max(...quick.map(([c]) => c.length)) + 2;
+  console.log(sectionHeader("QUICK COMMANDS", { accent: true, tag: okPill(" ready ") }));
+  for (const [c, desc] of quick) {
+    const descW = Math.max(16, W - cmdW - 8);
+    console.log(railLine(`${gold("❯")} ${padRight(bold(goldHi(c)), cmdW)} ${dim(truncatePlain(desc, descW))}`, { accent: true }));
+  }
   console.log("");
 }
 
 function cmdInfo() {
   const id = rest.find((a) => !a.startsWith("-"));
   if (!id) {
-    console.error("Usage: npx github:wonseokjung/eldo info <employee-id> [--json]");
+    console.error(`Usage: ${CLI_CMD} info <employee-id> [--json]`);
     console.error(`Valid IDs: ${REG.employees.map((e) => e.id).join(", ")}`);
     process.exit(1);
   }
@@ -152,21 +289,20 @@ function cmdInfo() {
     return;
   }
   header();
-  console.log(`  ${gold("◆")} ${bold(emp.name)} ${dim(`(${emp.nameKo})`)}`);
-  console.log(`    ${bold("ID")}          ${amber(emp.id)}   ${dim(`v${emp.version} · ${emp.usesBrowser ? "Browser-Powered (ELDO)" : "Studio"}`)}`);
-  console.log(`    ${bold("Status")}      ${agents.length ? ok(`Ready (${agents.join(" · ")})`) : dim("Not installed yet")}`);
-  console.log(`    ${bold("Skill Dir")}   ${emp.skillName}`);
-  console.log(`    ${bold("GitHub")}      ${emp.url}`);
-  console.log(`    ${bold("Summary")}     ${emp.summary}`);
-  console.log(`    ${bold("설명")}        ${emp.summaryKo}`);
-  console.log("");
-  console.log(`  ${bold("Verified Trigger Prompts (paste into Claude Code / Antigravity / Cursor):")}`);
-  console.log(`    ${gold("KO")}  “${emp.promptKo}”`);
-  console.log(`    ${gold("EN")}  “${emp.promptEn}”`);
-  console.log("");
-  console.log(`  ${bold("Hire Command:")}`);
-  console.log(`    ${gold(`npx github:wonseokjung/eldo hire ${emp.id} --yes`)}`);
-  console.log(`    ${dim(`or directly: ${emp.runCommand}`)}`);
+  console.log(sectionHeader(`${emp.name} (${emp.nameKo})`, { accent: true, tag: agents.length ? okPill(" ● Ready ") : darkPill(" +Hire ") }));
+  console.log(railLine(`${padRight(dim("ID"), 12)} ${bold(goldHi(emp.id))}   ${dim(`v${emp.version} · ${emp.usesBrowser ? "Browser-Powered (ELDO)" : "Studio"}`)}`, { accent: true }));
+  console.log(railLine(`${padRight(dim("Status"), 12)} ${agents.length ? ok(`Ready (${agents.join(" · ")})`) : soft("Not installed yet")}`, { accent: true }));
+  console.log(railLine(`${padRight(dim("Skill Dir"), 12)} ${white(emp.skillName)}`, { accent: true }));
+  console.log(railLine(`${padRight(dim("GitHub"), 12)} ${gold(emp.url)}`, { accent: true }));
+  console.log(railLine(`${padRight(dim("Summary"), 12)} ${soft(emp.summary)}`, { accent: true }));
+  console.log(railLine(`${padRight(dim("설명"), 12)} ${white(emp.summaryKo)}`, { accent: true }));
+  console.log(railLine("", { accent: true }));
+  console.log(railLine(`${gold("◆")} ${bold(white("Verified Trigger Prompts"))} ${dim("(Claude Code / Antigravity / Codex / Cursor)")}`, { accent: true }));
+  console.log(railLine(`  ${goldBadge(" KO ")}  ${pearl(`“${emp.promptKo}”`)}`, { accent: true }));
+  console.log(railLine(`  ${darkPill(" EN ")}  ${soft(`“${emp.promptEn}”`)}`, { accent: true }));
+  console.log(railLine("", { accent: true }));
+  console.log(railLine(`${gold("❯")} ${bold(goldHi(`${CLI_CMD} hire ${emp.id} --yes`))}`, { accent: true }));
+  console.log(railLine(`  ${dim(`or directly: ${emp.runCommand}`)}`, { accent: true }));
   console.log("");
 }
 
@@ -190,20 +326,20 @@ function cmdPrompts() {
   }
 
   header();
-  console.log(`  ${gold("◆")} ${bold(`VERIFIED AI EMPLOYEE PROMPTS (${items.length})`)}`);
-  console.log("");
+  console.log(sectionHeader(`VERIFIED AI EMPLOYEE PROMPTS (${items.length})`, { accent: true }));
   if (!items.length) {
-    console.log(`    ${dim("No matching installed employees yet. Run: npx github:wonseokjung/eldo hire --team solo-founder --yes")}`);
+    console.log(railLine(dim(`No matching installed employees yet. Run: ${CLI_CMD} hire --team solo-founder --yes`), { accent: true }));
     console.log("");
     return;
   }
   for (const e of items) {
     const mark = e.ready ? ok("● Ready") : dim("○ +Hire");
-    console.log(`    ${amber(e.id.padEnd(14))} ${bold(e.name.padEnd(26))} ${mark}`);
-    console.log(`    ${" ".repeat(14)} ${gold("KO")}  “${e.promptKo}”`);
-    console.log(`    ${" ".repeat(14)} ${dim("EN")}  “${e.promptEn}”`);
-    console.log("");
+    console.log(railLine(`${padRight(bold(goldHi(e.id)), 14)} ${padRight(bold(white(e.name)), 26)} ${mark}`, { accent: true }));
+    console.log(railLine(`  ${gold("KO")}  ${pearl(`“${e.promptKo}”`)}`, { accent: true }));
+    console.log(railLine(`  ${dim("EN")}  ${dim(`“${e.promptEn}”`)}`, { accent: true }));
+    console.log(railLine("", { accent: true }));
   }
+  console.log("");
 }
 
 function cmdTeams() {
@@ -212,15 +348,15 @@ function cmdTeams() {
     return;
   }
   header();
-  console.log(`  ${gold("◆")} ${bold("CURATED AUTONOMOUS COMPANY TEAMS")}`);
-  console.log("");
+  console.log(sectionHeader("CURATED AUTONOMOUS COMPANY TEAMS", { accent: true }));
   for (const t of REG.teams) {
-    console.log(`    ${amber(t.id.padEnd(14))} ${bold(t.name)} ${dim(`(${t.members.length} employees)`)}`);
-    console.log(`    ${" ".repeat(14)} ${dim(t.description)}`);
-    console.log(`    ${" ".repeat(14)} ${dim("Members:")} ${t.members.join(", ")}`);
-    console.log(`    ${" ".repeat(14)} ${gold(`npx github:wonseokjung/eldo hire --team ${t.id} --yes`)}`);
-    console.log("");
+    console.log(railLine(`${padRight(bold(goldHi(t.id)), 16)} ${bold(white(t.name))} ${dim(`(${t.members.length} employees)`)}`, { accent: true }));
+    console.log(railLine(`  ${soft(t.description)}`, { accent: true }));
+    console.log(railLine(`  ${dim("Members:")} ${white(t.members.join(", "))}`, { accent: true }));
+    console.log(railLine(`  ${gold("❯")} ${goldHi(`${CLI_CMD} hire --team ${t.id} --yes`)}`, { accent: true }));
+    console.log(railLine("", { accent: true }));
   }
+  console.log("");
 }
 
 function resolveSelection() {
@@ -248,8 +384,8 @@ function resolveSelection() {
     }
   } else {
     console.error("Specify employee IDs or a team, e.g.:");
-    console.error("  npx github:wonseokjung/eldo hire --team solo-founder --dry-run");
-    console.error("  npx github:wonseokjung/eldo hire accountant,marketer,writer --yes");
+    console.error(`  ${CLI_CMD} hire --team solo-founder --dry-run`);
+    console.error(`  ${CLI_CMD} hire accountant,marketer,writer --yes`);
     process.exit(1);
   }
 
@@ -268,26 +404,24 @@ function cmdHire() {
   const selected = resolveSelection();
   const dryRun = hasFlag("--dry-run") || !hasFlag("--yes");
   header();
-  console.log(`  ${gold("◆")} ${bold(dryRun ? "HIRE PLAN (DRY RUN)" : "HIRING AI EMPLOYEES")} — ${selected.length} selected`);
-  console.log("");
+  console.log(sectionHeader(`${dryRun ? "HIRE PLAN (DRY RUN)" : "HIRING AI EMPLOYEES"} — ${selected.length} selected`, { accent: true }));
   for (const e of selected) {
-    console.log(`    ${amber(e.id.padEnd(14))} ${bold(e.name.padEnd(26))} ${dim(e.install.join(" "))}`);
+    console.log(railLine(`${gold("◆")} ${padRight(bold(goldHi(e.id)), 14)} ${padRight(white(e.name), 26)} ${dim(e.install.join(" "))}`, { accent: true }));
   }
-  console.log("");
-
   if (dryRun) {
-    console.log(`  ${dim("Dry run only — nothing was executed.")}`);
-    console.log(`  ${bold("Run with --yes to install:")}`);
-    console.log(`    ${gold(`npx github:wonseokjung/eldo hire ${selected.map((e) => e.id).join(",")} --yes`)}`);
+    console.log(railLine("", { accent: true }));
+    console.log(railLine(dim("Dry run only — nothing was executed. Run with --yes to install:"), { accent: true }));
+    console.log(railLine(`${gold("❯")} ${bold(goldHi(`${CLI_CMD} hire ${selected.map((e) => e.id).join(",")} --yes`))}`, { accent: true }));
     console.log("");
     return;
   }
+  console.log("");
 
   const npxBin = process.platform === "win32" ? "npx.cmd" : "npx";
   let passed = 0;
   let failed = 0;
   for (const e of selected) {
-    console.log(`  ${gold("→")} Hiring ${bold(e.name)} ${dim(`(${e.repo})`)}…`);
+    console.log(`  ${gold("→")} Hiring ${bold(white(e.name))} ${dim(`(${e.repo})`)}…`);
     const [, ...npxArgs] = e.install;
     const r = spawnSync(npxBin, ["--yes", ...npxArgs], {
       stdio: "inherit",
@@ -303,7 +437,7 @@ function cmdHire() {
   }
   console.log(`  ${bold("Summary:")} ${ok(`${passed} installed`)}${failed ? `, ${amber(`${failed} need manual check`)}` : ""}.`);
   if (!discoverEldo().running && selected.some((e) => e.usesBrowser)) {
-    console.log(`  ${gold("◆")} Some hired employees use a browser — download ELDO at ${bold("https://eldobrowser.com")}`);
+    console.log(`  ${gold("◆")} Some hired employees use a browser — download ELDO at ${bold(goldHi("https://eldobrowser.com"))}`);
   }
   console.log("");
   if (failed > 0) process.exitCode = 1;
@@ -333,23 +467,23 @@ function cmdDoctor() {
     return;
   }
 
-  header();
-  console.log(`  ${nodeMajor >= 20 ? ok("ok  ") : amber("warn")} Node.js ${process.versions.node} (${process.platform}/${process.arch})`);
-  console.log(`  ${browser.running ? ok("ok  ") : amber("info")} ELDO Browser: ${browser.running ? `running at ${browser.baseUrl} (${browser.mode})` : `not running — download at ${REG.website}`}`);
-  console.log(`  ${eldoSkillInstalled ? ok("ok  ") : amber("info")} ELDO Agent Skill: ${eldoSkillInstalled ? "installed" : "not installed (run: npx github:wonseokjung/eldo skill --install)"}`);
-  console.log(`  ${dirs.length ? ok("ok  ") : amber("info")} AI Coding Agents: ${dirs.length ? dirs.map((d) => d.label).join(", ") : "none detected"}`);
-  console.log(`  ${installed.length ? ok("ok  ") : amber("info")} Hired AI Employees: ${installed.length}/${REG.employees.length}${installed.length ? ` (${installed.join(", ")})` : ""}`);
+  heroBanner({ browser, dirs, installedCount: installed.length });
+  console.log(sectionHeader("ELDO ENVIRONMENT DOCTOR", { accent: true }));
+  console.log(railLine(`${nodeMajor >= 20 ? ok("✓ ok  ") : amber("! warn")} Node.js ${white(process.versions.node)} ${dim(`(${process.platform}/${process.arch})`)}`, { accent: true }));
+  console.log(railLine(`${browser.running ? ok("✓ ok  ") : amber("· info")} ELDO Browser: ${browser.running ? ok(`running at ${browser.baseUrl} (${browser.mode})`) : dim(`not running — download at ${REG.website}`)}`, { accent: true }));
+  console.log(railLine(`${eldoSkillInstalled ? ok("✓ ok  ") : amber("· info")} ELDO Agent Skill: ${eldoSkillInstalled ? ok("installed") : dim(`not installed (run: ${CLI_CMD} skill --install)`)}`, { accent: true }));
+  console.log(railLine(`${dirs.length ? ok("✓ ok  ") : amber("· info")} AI Coding Agents: ${dirs.length ? white(dirs.map((d) => d.label).join(", ")) : dim("none detected")}`, { accent: true }));
+  console.log(railLine(`${installed.length ? ok("✓ ok  ") : amber("· info")} Hired AI Employees: ${ok(`${installed.length}/${REG.employees.length}`)}${installed.length ? dim(` (${installed.join(", ")})`) : ""}`, { accent: true }));
   console.log("");
 }
 
 function cmdDownload() {
   header();
-  console.log(`  ${gold("◆")} ${bold("DOWNLOAD ELDO — THE BROWSER FOR AI AGENTS")}`);
-  console.log("");
-  console.log(`    ${bold("Website")}                 ${REG.website}`);
-  console.log(`    ${bold("macOS (Apple Silicon)")}   ${REG.downloads.macosArm64}  ${dim("(Apple Notarized)")}`);
-  console.log(`    ${bold("macOS (Intel)")}           ${REG.downloads.macosX64}  ${dim("(Apple Notarized)")}`);
-  console.log(`    ${bold("Windows (64-bit)")}        ${REG.downloads.windowsX64}`);
+  console.log(sectionHeader("DOWNLOAD ELDO — THE TRUSTWORTHY AI AGENT BROWSER", { accent: true }));
+  console.log(railLine(`${padRight(bold(white("Website")), 24)} ${goldHi(REG.website)}`, { accent: true }));
+  console.log(railLine(`${padRight(bold(white("macOS (Apple Silicon)")), 24)} ${pearl(REG.downloads.macosArm64)}  ${ok("Apple Notarized")}`, { accent: true }));
+  console.log(railLine(`${padRight(bold(white("macOS (Intel)")), 24)} ${pearl(REG.downloads.macosX64)}  ${ok("Apple Notarized")}`, { accent: true }));
+  console.log(railLine(`${padRight(bold(white("Windows (64-bit)")), 24)} ${pearl(REG.downloads.windowsX64)}`, { accent: true }));
   console.log("");
   if (hasFlag("--open")) {
     const opener = process.platform === "darwin" ? "open" : process.platform === "win32" ? "cmd" : "xdg-open";
@@ -380,18 +514,19 @@ function cmdSkill() {
 
 function cmdHelp() {
   header();
-  console.log(`  ${bold("USAGE")}`);
-  console.log(`    npx github:wonseokjung/eldo <command> [options]\n`);
-  console.log(`  ${bold("COMMANDS")}`);
-  console.log(`    ${amber("list [--json]")}                       Browse all 14 open-source AI Employees & tools`);
-  console.log(`    ${amber("info <id> [--json]")}                  Inspect one employee's repo, status & verified prompts`);
-  console.log(`    ${amber("prompts [--browser|--studio|--ready]")} Print copy-paste trigger prompts from SKILL.md`);
-  console.log(`    ${amber("teams [--json]")}                      View curated Autonomous Company starter teams`);
-  console.log(`    ${amber("hire <ids|--team name|--all>")}        Hire AI employees (--dry-run default, --yes to run)`);
-  console.log(`    ${amber("doctor [--json]")}                     Check ELDO browser, coding agents & installed skills`);
-  console.log(`    ${amber("download [--open]")}                   Show direct macOS & Windows installer URLs`);
-  console.log(`    ${amber("skill [--install] [--dir path]")}      Print or install the public ELDO agent SKILL.md`);
-  console.log(`    ${amber("version")}                             Print CLI version\n`);
+  console.log(sectionHeader("USAGE & COMMANDS", { accent: true }));
+  console.log(railLine(`${gold("❯")} ${bold(goldHi(`${CLI_CMD} <command> [options]`))}`, { accent: true }));
+  console.log(railLine("", { accent: true }));
+  console.log(railLine(`${padRight(amber("list [--json]"), 36)} ${soft("Browse all 14 open-source AI Employees & tools")}`, { accent: true }));
+  console.log(railLine(`${padRight(amber("info <id> [--json]"), 36)} ${soft("Inspect one employee's repo, status & verified prompts")}`, { accent: true }));
+  console.log(railLine(`${padRight(amber("prompts [--browser|--studio|--ready]"), 36)} ${soft("Print copy-paste trigger prompts from SKILL.md")}`, { accent: true }));
+  console.log(railLine(`${padRight(amber("teams [--json]"), 36)} ${soft("View curated Autonomous Company starter teams")}`, { accent: true }));
+  console.log(railLine(`${padRight(amber("hire <ids|--team name|--all>"), 36)} ${soft("Hire AI employees (--dry-run default, --yes to run)")}`, { accent: true }));
+  console.log(railLine(`${padRight(amber("doctor [--json]"), 36)} ${soft("Check ELDO browser, coding agents & installed skills")}`, { accent: true }));
+  console.log(railLine(`${padRight(amber("download [--open]"), 36)} ${soft("Show direct macOS & Windows installer URLs")}`, { accent: true }));
+  console.log(railLine(`${padRight(amber("skill [--install] [--dir path]"), 36)} ${soft("Print or install the public ELDO agent SKILL.md")}`, { accent: true }));
+  console.log(railLine(`${padRight(amber("version"), 36)} ${soft("Print CLI version")}`, { accent: true }));
+  console.log("");
 }
 
 switch (cmd) {

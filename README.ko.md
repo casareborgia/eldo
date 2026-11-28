@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://eldobrowser.com">
-  <img src="docs/hero-banner.png" alt="ELDO — The Browser for AI Agents & 14 Open-Source AI Employees" width="100%" />
+  <img src="docs/hero-banner.png" alt="ELDO — The Trustworthy AI Agent Browser & 14 Open-Source AI Employees" width="100%" />
 </a>
 
 <br />
@@ -24,7 +24,7 @@
 
 <br />
 
-<h3>The Browser for AI Agents — AI-Native &amp; 자율 회사를 위한 브라우저.</h3>
+<h3>The Trustworthy AI Agent Browser — 신뢰할 수 있는 AI 에이전트 브라우저.</h3>
 
 <p>
   대표님은 평소처럼 한 번만 로그인하세요. <b>14명의 오픈소스 AI 직원</b>이 황금 테두리 전용 작업실에서 일하고,<br />
@@ -42,7 +42,7 @@
 </p>
 
 - **ELDO 데스크톱 브라우저 ([eldobrowser.com](https://eldobrowser.com))** — macOS(Apple 공식 공증 `.dmg`) · Windows(`.exe`) 무료 다운로드. 옵시디언 블랙 × 샴페인 골드 플래그십 UI, 황금 테두리 격리 에이전트 공간, 원클릭 핸드오프.
-- **이 저장소 (`wonseokjung/eldo`, MIT)** — **14명의 오픈소스 AI 직원** 통합 레지스트리, 외부 의존성 0개 원클릭 채용 CLI(`npx github:wonseokjung/eldo`), 공개 에이전트 스킬 및 로컬 Control Plane SDK.
+- **이 저장소 (`wonseokjung/eldo`, MIT · npm: `eldo-ai`)** — **14명의 오픈소스 AI 직원** 통합 레지스트리, 외부 의존성 0개 원클릭 채용 CLI(`npx eldo-ai`), 공개 에이전트 스킬 및 로컬 Control Plane SDK.
 
 ---
 
@@ -55,17 +55,17 @@ Node.js 20 이상이면 별도 설치 없이 터미널 한 줄로 바로 시작�
 #    → https://eldobrowser.com
 
 # 2. 14명 오픈소스 AI 직원 전체 목록 & 내 환경 점검
-npx github:wonseokjung/eldo
+npx eldo-ai
 
 # 3. 1인 자율 기업 필수 팀 채용 미리보기 (기본 dry-run)
-npx github:wonseokjung/eldo hire --team solo-founder --dry-run
+npx eldo-ai hire --team solo-founder --dry-run
 
 # 4. Claude Code · Antigravity · Cursor · Codex에 한 번에 채용
-npx github:wonseokjung/eldo hire --team solo-founder --yes
+npx eldo-ai hire --team solo-founder --yes
 
 # 5. 내 컴퓨터에 출근한 AI 직원의 검증된 실전 명령어 보기
-npx github:wonseokjung/eldo prompts --ready
-npx github:wonseokjung/eldo info marketer
+npx eldo-ai prompts --ready
+npx eldo-ai info marketer
 ```
 
 ELDO 데스크톱 브라우저는 내 PC에 설치된 스킬을 **읽기 전용(Read-Only)** 으로 자동 감지해 새 탭과 사이드 패널에 `● Ready` 배지로 보여 줍니다.

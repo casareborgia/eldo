@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://eldobrowser.com">
-  <img src="docs/hero-banner.png" alt="ELDO — The Browser for AI Agents & 14 Open-Source AI Employees" width="100%" />
+  <img src="docs/hero-banner.png" alt="ELDO — The Trustworthy AI Agent Browser & 14 Open-Source AI Employees" width="100%" />
 </a>
 
 <br />
@@ -33,7 +33,7 @@
 
 <br />
 
-<h3>The Browser for AI Agents — Built for AI-Native &amp; Autonomous Companies.</h3>
+<h3>The Trustworthy AI Agent Browser — Built for AI-Native &amp; Autonomous Companies.</h3>
 
 <p>
   Sign in once in your clean desktop browser. Let <b>14 open-source AI employees</b> work inside isolated gold-framed agent spaces —<br />
@@ -51,7 +51,7 @@
 </p>
 
 - **ELDO Desktop Browser ([eldobrowser.com](https://eldobrowser.com))** — Free macOS (Apple Notarized `.dmg`) & Windows (`.exe`) browser designed for AI agents. Obsidian Black × Champagne Gold flagship interface, isolated gold-framed agent windows, and one-click human hand-off.
-- **This Repository (`wonseokjung/eldo`, MIT)** — The open-source viral hub: unified registry of all **14 AI Employees**, zero-dependency CLI installer (`npx github:wonseokjung/eldo`), public `SKILL.md`, and local HTTP/SSE Control Plane SDK.
+- **This Repository (`wonseokjung/eldo`, MIT · npm: `eldo-ai`)** — The open-source viral hub: unified registry of all **14 AI Employees**, zero-dependency CLI installer (`npx eldo-ai`), public `SKILL.md`, and local HTTP/SSE Control Plane SDK.
 
 ---
 
@@ -64,17 +64,17 @@ Zero external npm dependencies. Requires **Node.js 20+**.
 #    → https://eldobrowser.com
 
 # 2. Browse all 14 open-source AI Employees & check your environment
-npx github:wonseokjung/eldo
+npx eldo-ai
 
 # 3. Preview hiring the Solo Founder Core team (dry-run by default)
-npx github:wonseokjung/eldo hire --team solo-founder --dry-run
+npx eldo-ai hire --team solo-founder --dry-run
 
 # 4. Hire your team into Claude Code, Antigravity, Cursor, or Codex
-npx github:wonseokjung/eldo hire --team solo-founder --yes
+npx eldo-ai hire --team solo-founder --yes
 
 # 5. Print verified ready-to-paste prompts for your installed crew
-npx github:wonseokjung/eldo prompts --ready
-npx github:wonseokjung/eldo info marketer
+npx eldo-ai prompts --ready
+npx eldo-ai info marketer
 ```
 
 Works with **Claude Code**, **Antigravity**, **Cursor**, **Codex**, and **CONNECT AI HQ**.
@@ -111,12 +111,12 @@ ELDO Desktop Browser automatically detects your installed skills **read-only** a
 ### Curated Starter Teams
 
 ```bash
-npx github:wonseokjung/eldo teams
-npx github:wonseokjung/eldo hire --team solo-founder --yes   # HQ + Dev + Accountant + Marketer + Writer + Analyst
-npx github:wonseokjung/eldo hire --team browser-crew --yes   # All 7 Browser-Powered Employees
-npx github:wonseokjung/eldo hire --team growth --yes         # Marketer + Writer + Image + Product Photo + Localizer + Analyst
-npx github:wonseokjung/eldo hire --team studio --yes         # Slides + 3D Web + Motion + Video Motion + WebXR + Product Photo + Localizer
-npx github:wonseokjung/eldo hire --all --yes                 # All 14 AI Employees
+npx eldo-ai teams
+npx eldo-ai hire --team solo-founder --yes   # HQ + Dev + Accountant + Marketer + Writer + Analyst
+npx eldo-ai hire --team browser-crew --yes   # All 7 Browser-Powered Employees
+npx eldo-ai hire --team growth --yes         # Marketer + Writer + Image + Product Photo + Localizer + Analyst
+npx eldo-ai hire --team studio --yes         # Slides + 3D Web + Motion + Video Motion + WebXR + Product Photo + Localizer
+npx eldo-ai hire --all --yes                 # All 14 AI Employees
 ```
 
 ### Companion Open-Source Repositories
