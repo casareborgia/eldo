@@ -139,6 +139,7 @@ export function createEldoClient({ home, timeout = 8000 } = {}) {
   return {
     discover: () => discoverEldo({ home: dir }),
     health: () => req("GET", "/api/health"),
+    crew: () => req("GET", "/api/crew"),
     spaces: () => req("GET", "/api/spaces"),
     frontSpace: (id) => req("POST", `/api/spaces/${Number(id)}/front`),
     forgetSpace: (id) => req("POST", `/api/spaces/${Number(id)}/forget`),

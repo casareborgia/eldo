@@ -62,13 +62,19 @@ npx github:wonseokjung/eldo hire --team solo-founder --dry-run
 
 # 4. Claude Code · Antigravity · Cursor · Codex에 한 번에 채용
 npx github:wonseokjung/eldo hire --team solo-founder --yes
+
+# 5. 내 컴퓨터에 출근한 AI 직원의 검증된 실전 명령어 보기
+npx github:wonseokjung/eldo prompts --ready
+npx github:wonseokjung/eldo info marketer
 ```
+
+ELDO 데스크톱 브라우저는 내 PC에 설치된 스킬을 **읽기 전용(Read-Only)** 으로 자동 감지해 새 탭과 사이드 패널에 `● Ready` 배지로 보여 줍니다.
 
 ---
 
 ## 14명의 오픈소스 AI 직원
 
-### 브라우저 연동 실무 직원 & 자율 회사 본사 (6명) — Powered by ELDO
+### 브라우저 연동 실무 직원 & 자율 회사 본사 (7명) — Works with ELDO
 
 | ID | AI 직원 | 버전 | 하는 일 | 개별 설치 명령 |
 | :--- | :--- | :---: | :--- | :--- |
@@ -78,17 +84,17 @@ npx github:wonseokjung/eldo hire --team solo-founder --yes
 | `marketer` | [**AI 마케터 직원**](https://github.com/wonseokjung/connect-ai-marketer) | `0.1.0` | 유튜브 스튜디오 · X · 쓰레드 · 인스타 24시간 8인 마케팅 팀 | `npx github:wonseokjung/connect-ai-marketer setup` |
 | `writer` | [**AI 글쓰기 직원**](https://github.com/wonseokjung/connect-ai-writer) | `0.3.1` | 트렌드 · 팩트체크 · 내 말투 그대로 블로그/쓰레드/뉴스레터 초안 | `npx github:wonseokjung/connect-ai-writer install-skill` |
 | `analyst` | [**AI 사업 분석 직원**](https://github.com/wonseokjung/reversebusiness) | `0.6.0` | 사업 URL 하나로 수익 구조 해부 및 내 제품 버전 기획 | `npx github:wonseokjung/reversebusiness` |
+| `image` | [**AI 이미지 직원**](https://github.com/wonseokjung/connect-ai-image) | `0.1.0` | 로컬 ComfyUI + FLUX 무료 우선 · 브라우저 Gemini/ChatGPT 이미지 일괄 제작 | `npx github:wonseokjung/connect-ai-image install-skill` |
 
-### 크리에이티브 · 영상 · 3D · 글로벌 스튜디오 (8명)
+### 크리에이티브 · 영상 · 3D · 글로벌 스튜디오 (7명)
 
 | ID | AI 직원 | 버전 | 하는 일 | 개별 설치 명령 |
 | :--- | :--- | :---: | :--- | :--- |
-| `slides` | [**AI 발표 자료 직원 (5강)**](https://github.com/wonseokjung/connect-ai-slides-web) | `0.6.0` | 메모 한 줄을 키노트급 인터랙티브 웹 슬라이드로 제작 | `npx github:wonseokjung/connect-ai-slides-web install-skill` |
+| `slides` | [**AI 발표 자료 직원 (5강)**](https://github.com/wonseokjung/connect-ai-slides-web) | `0.6.0` | 메모·기존 PPT를 3D 모션 웹 슬라이드와 실제 파워포인트(`.pptx`)로 제작 | `npx github:wonseokjung/connect-ai-slides-web install-skill` |
 | `three` | [**AI 3D 웹 직원 (4강)**](https://github.com/wonseokjung/connect-ai-three) | `0.4.0` | 말 한마디로 Three.js 3D 웹과 프레임 정확 영상까지 동시 생성 | `npx github:wonseokjung/connect-ai-three` |
 | `motion` | [**AI 모션그래픽 직원 (3강)**](https://github.com/wonseokjung/connect-ai-motion) | `0.3.1` | 촬영 없이 83종 씬 카탈로그로 16:9 · 9:16 모션그래픽 영상 | `npx github:wonseokjung/connect-ai-motion install-skill` |
 | `video-motion` | [**AI 영상 편집 직원 (2강)**](https://github.com/wonseokjung/connect-ai-video-motion) | `0.3.1` | 얼굴·손을 피해 빈 공간에만 80종 모션그래픽을 자동 배치 | `npx github:wonseokjung/connect-ai-video-motion install-skill` |
 | `xr` | [**AI XR 직원**](https://github.com/wonseokjung/connect-ai-xr) | `0.1.0` | Meta Quest 3 패스스루 AR · VR · 웹 3D 쇼룸 제작 | `npx github:wonseokjung/connect-ai-xr install-skill` |
-| `image` | [**AI 이미지 직원**](https://github.com/wonseokjung/connect-ai-image) | `0.1.0` | 로컬 ComfyUI + FLUX 무료 우선, 플랫폼별 이미지 일괄 제작 | `npx github:wonseokjung/connect-ai-image install-skill` |
 | `product-photo` | [**AI 상품 사진 직원**](https://github.com/wonseokjung/connect-ai-product-photo) | `0.1.0` | 폰 사진 → 원본 라벨은 그대로 유지한 스튜디오 상품컷 완성 | `npx github:wonseokjung/connect-ai-product-photo install-skill` |
 | `localizer` | [**AI 번역 직원**](https://github.com/wonseokjung/connect-ai-localizer) | `0.1.0` | 단순 번역이 아닌 영어·일본어·스페인어 네이티브 현지화 | `npx github:wonseokjung/connect-ai-localizer install-skill` |
 

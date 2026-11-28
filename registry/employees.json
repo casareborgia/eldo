@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "brand": "ELDO by CONNECT AI LAB",
   "website": "https://eldobrowser.com",
   "downloads": {
@@ -12,8 +12,15 @@
       "id": "solo-founder",
       "name": "Solo Founder Core",
       "nameKo": "1인 자율 기업 필수 팀",
-      "description": "HQ + Browser-powered Accountant, Marketer, Writer, Developer, and Business Analyst.",
+      "description": "HQ + Browser-powered Developer, Accountant, Marketer, Writer, and Business Analyst.",
       "members": ["hq", "developer", "accountant", "marketer", "writer", "analyst"]
+    },
+    {
+      "id": "browser-crew",
+      "name": "All 7 Browser-Powered Employees",
+      "nameKo": "브라우저 연동 AI 직원 7인 풀세트",
+      "description": "Every AI employee that works inside ELDO: HQ, Dev, Tax, Marketer, Writer, Analyst & Image.",
+      "members": ["hq", "developer", "accountant", "marketer", "writer", "analyst", "image"]
     },
     {
       "id": "growth",
@@ -26,8 +33,8 @@
       "id": "studio",
       "name": "Creative & Video Studio",
       "nameKo": "영상 · 모션 · 3D · XR 스튜디오",
-      "description": "Motion graphics, talking-head overlays, interactive 3D web, WebXR, and slide decks.",
-      "members": ["slides", "three", "motion", "video-motion", "xr", "image"]
+      "description": "Motion-first slides, interactive 3D web, motion graphics, talking-head overlays, WebXR, and product photos.",
+      "members": ["slides", "three", "motion", "video-motion", "xr", "product-photo", "localizer"]
     },
     {
       "id": "engineering",
@@ -42,8 +49,8 @@
       "nameKo": "전체 14명 AI 직원 풀세트",
       "description": "Every open-source AI employee in the CONNECT AI LAB ecosystem.",
       "members": [
-        "hq", "developer", "accountant", "marketer", "writer", "analyst",
-        "slides", "three", "motion", "video-motion", "xr", "image", "product-photo", "localizer"
+        "hq", "developer", "accountant", "marketer", "writer", "analyst", "image",
+        "slides", "three", "motion", "video-motion", "xr", "product-photo", "localizer"
       ]
     }
   ],
@@ -59,11 +66,14 @@
       "repo": "wonseokjung/connect-ai-autonomous-company",
       "url": "https://github.com/wonseokjung/connect-ai-autonomous-company",
       "version": "2.0.0",
-      "skillName": "connect-ai-hq",
+      "skillName": "aihq-employee",
+      "skillAliases": ["aihq-employee", "connect-ai-hq"],
       "install": ["npx", "github:wonseokjung/connect-ai-autonomous-company", "connect", "--yes"],
       "runCommand": "npx github:wonseokjung/connect-ai-autonomous-company",
       "summary": "Local zero-dep OS connecting your life, AI employees, automations, and ELDO browser.",
-      "summaryKo": "삶 · AI 직원 · 오토메이션 · 브라우저를 하나로 연결하는 로컬 AI 자율 회사 본사."
+      "summaryKo": "삶 · AI 직원 · 오토메이션 · 브라우저를 하나로 연결하는 로컬 AI 자율 회사 본사.",
+      "promptKo": "본사 일 해 줘. 내 할 일 확인하고 우선순위 높은 업무부터 진행해 줘.",
+      "promptEn": "Check my HQ tasks, claim the top priority item, and start working."
     },
     {
       "id": "developer",
@@ -77,10 +87,13 @@
       "url": "https://github.com/wonseokjung/connect-ai-developer",
       "version": "0.3.0",
       "skillName": "connect-ai-developer",
+      "skillAliases": ["connect-ai-developer"],
       "install": ["npx", "github:wonseokjung/connect-ai-developer", "install-skill"],
       "runCommand": "npx github:wonseokjung/connect-ai-developer install-skill",
       "summary": "Wires payments (Toss, Stripe, Polar, Paddle, PayPal), DB/storage, GitHub, and live deploy.",
-      "summaryKo": "결제(토스·스트라이프 등) · DB · 배포 · 주간 점검까지 연결하는 풀스택 AI 개발 직원."
+      "summaryKo": "결제(토스·스트라이프 등) · DB · GitHub · 배포 · 주간 점검까지 연결하는 풀스택 AI 개발 직원.",
+      "promptKo": "토스 테스트 결제랑 로그인 붙은 작은 웹서비스 만들어 줘.",
+      "promptEn": "Build me a small paid web service with login, storage, and payments."
     },
     {
       "id": "accountant",
@@ -94,10 +107,13 @@
       "url": "https://github.com/wonseokjung/connect-ai-accountant",
       "version": "0.4.0",
       "skillName": "connect-ai-accountant",
+      "skillAliases": ["connect-ai-accountant"],
       "install": ["npx", "github:wonseokjung/connect-ai-accountant", "install-skill"],
       "runCommand": "npx github:wonseokjung/connect-ai-accountant install-skill",
       "summary": "Gathers receipts, cards, and Hometax records in your logged-in browser with human-in-the-loop auth.",
-      "summaryKo": "홈택스 · 카드 · 이메일 영수증을 로그인된 브라우저에서 자동 수집하는 세무회계 직원."
+      "summaryKo": "홈택스 · 카드 · 이메일 영수증을 로그인된 브라우저에서 자동 수집하는 세무회계 직원.",
+      "promptKo": "지난달 마감해 줘. 홈택스·카드·영수증 모아서 세무사 자료 만들어 줘.",
+      "promptEn": "Close last month: gather receipts, cards, and build a tax report."
     },
     {
       "id": "marketer",
@@ -111,10 +127,13 @@
       "url": "https://github.com/wonseokjung/connect-ai-marketer",
       "version": "0.1.0",
       "skillName": "connect-ai-marketer",
+      "skillAliases": ["connect-ai-marketer"],
       "install": ["npx", "github:wonseokjung/connect-ai-marketer", "setup"],
       "runCommand": "npx github:wonseokjung/connect-ai-marketer setup",
       "summary": "8 AI marketing teammates on duty 24/7 across YouTube Studio, X, Threads, and Instagram.",
-      "summaryKo": "유튜브 스튜디오 · X · 쓰레드 · 인스타그램을 24시간 운영하는 8인 AI 마케팅 팀."
+      "summaryKo": "유튜브 스튜디오 · X · 쓰레드 · 인스타그램을 24시간 운영하는 8인 AI 마케팅 팀.",
+      "promptKo": "인스타 댓글 답글 초안 잡고 유튜브 업로드 마무리해 줘.",
+      "promptEn": "Draft replies for new comments and finish my YouTube upload."
     },
     {
       "id": "writer",
@@ -128,10 +147,13 @@
       "url": "https://github.com/wonseokjung/connect-ai-writer",
       "version": "0.3.1",
       "skillName": "connect-ai-writer",
+      "skillAliases": ["connect-ai-writer"],
       "install": ["npx", "github:wonseokjung/connect-ai-writer", "install-skill"],
       "runCommand": "npx github:wonseokjung/connect-ai-writer install-skill",
       "summary": "Trends, fact-checked research, multi-platform posts in your voice, and browser draft saving.",
-      "summaryKo": "트렌드 분석 · 팩트체크 · 내 말투 그대로 블로그/쓰레드/뉴스레터 초안 저장."
+      "summaryKo": "트렌드 분석 · 팩트체크 · 내 말투 그대로 블로그/쓰레드/뉴스레터 초안 저장.",
+      "promptKo": "요즘 뜨는 주제로 리서치해서 네이버 블로그랑 쓰레드 글 써 줘.",
+      "promptEn": "Research what is trending and draft a blog and social post in my voice."
     },
     {
       "id": "analyst",
@@ -145,27 +167,53 @@
       "url": "https://github.com/wonseokjung/reversebusiness",
       "version": "0.6.0",
       "skillName": "reversebusiness",
+      "skillAliases": ["reversebusiness"],
       "install": ["npx", "github:wonseokjung/reversebusiness", "--no-rea", "--yes"],
       "runCommand": "npx github:wonseokjung/reversebusiness",
       "summary": "Drop any business URL to dissect its model, funnel, pricing, and design your own version.",
-      "summaryKo": "사업 웹사이트 주소 하나로 수익 구조와 뼈대를 해부하고 내 버전을 기획."
+      "summaryKo": "사업 웹사이트 주소 하나로 수익 구조와 뼈대를 해부하고 내 버전을 기획.",
+      "promptKo": "이 사업 웹사이트 주소 해부하고 내 버전 기획해 줘.",
+      "promptEn": "Reverse-engineer this business URL and design my own version."
+    },
+    {
+      "id": "image",
+      "name": "AI Image Director",
+      "nameKo": "AI 이미지 직원",
+      "short": "AI Image",
+      "tag": "FLUX · Browser",
+      "category": "browser-native",
+      "usesBrowser": true,
+      "repo": "wonseokjung/connect-ai-image",
+      "url": "https://github.com/wonseokjung/connect-ai-image",
+      "version": "0.1.0",
+      "skillName": "connect-ai-image",
+      "skillAliases": ["connect-ai-image"],
+      "install": ["npx", "github:wonseokjung/connect-ai-image", "install-skill"],
+      "runCommand": "npx github:wonseokjung/connect-ai-image install-skill",
+      "summary": "Free-first local ComfyUI + FLUX or logged-in browser Gemini/ChatGPT image studio for every platform.",
+      "summaryKo": "로컬 ComfyUI + FLUX 무료 우선 · 브라우저 Gemini/ChatGPT로 플랫폼별 이미지 일괄 제작.",
+      "promptKo": "내 컴퓨터 로컬 무료 모델로 블로그·인스타·유튜브 썸네일 시리즈 그려 줘.",
+      "promptEn": "Generate a matching brand image series for blog, X, Instagram, and YouTube."
     },
     {
       "id": "slides",
       "name": "AI Presentation Slides",
       "nameKo": "AI 발표 자료 직원 (5강)",
       "short": "Slide Deck",
-      "tag": "Decks",
+      "tag": "Web · PPTX",
       "category": "studio",
       "usesBrowser": false,
       "repo": "wonseokjung/connect-ai-slides-web",
       "url": "https://github.com/wonseokjung/connect-ai-slides-web",
       "version": "0.6.0",
       "skillName": "connect-ai-slides-web",
+      "skillAliases": ["connect-ai-slides-web"],
       "install": ["npx", "github:wonseokjung/connect-ai-slides-web", "install-skill"],
       "runCommand": "npx github:wonseokjung/connect-ai-slides-web install-skill",
-      "summary": "Turns notes and briefs into interactive, keynote-grade web slide decks.",
-      "summaryKo": "기획안 한 줄을 인터랙티브 웹 프레젠테이션 슬라이드로 완성."
+      "summary": "Turns notes or old PPTs into motion-first 3D web slide decks and real PowerPoint (.pptx) files.",
+      "summaryKo": "기획 메모나 기존 PPT를 3D 모션 웹 슬라이드와 실제 파워포인트(.pptx) 파일로 완성.",
+      "promptKo": "이 메모로 3D 모션 들어간 발표자료 PPT 만들어 줘.",
+      "promptEn": "Turn my notes into a motion-first web deck and real PowerPoint file."
     },
     {
       "id": "three",
@@ -179,10 +227,13 @@
       "url": "https://github.com/wonseokjung/connect-ai-three",
       "version": "0.4.0",
       "skillName": "connect-ai-three",
+      "skillAliases": ["connect-ai-three"],
       "install": ["npx", "github:wonseokjung/connect-ai-three"],
       "runCommand": "npx github:wonseokjung/connect-ai-three",
       "summary": "Say it, get a Three.js scene: one spec becomes an interactive web page and frame-exact film.",
-      "summaryKo": "말 한마디로 Three.js 3D 인터랙티브 웹과 프레임 정확 영상까지 동시 생성."
+      "summaryKo": "말 한마디로 Three.js 3D 인터랙티브 웹과 프레임 정확 영상까지 동시 생성.",
+      "promptKo": "우리 브랜드 로고가 회전하는 인터랙티브 3D 웹 씬 만들어 줘.",
+      "promptEn": "Create an interactive Three.js 3D web scene and frame-exact turntable film."
     },
     {
       "id": "motion",
@@ -196,10 +247,13 @@
       "url": "https://github.com/wonseokjung/connect-ai-motion",
       "version": "0.3.1",
       "skillName": "connect-ai-motion",
+      "skillAliases": ["connect-ai-motion"],
       "install": ["npx", "github:wonseokjung/connect-ai-motion", "install-skill"],
       "runCommand": "npx github:wonseokjung/connect-ai-motion install-skill",
       "summary": "Turns a short script into a 16:9 & 9:16 motion graphics film from 83 visual scenes, zero footage.",
-      "summaryKo": "대본 몇 줄을 촬영 없이 83종 씬 카탈로그로 16:9 · 9:16 모션그래픽 영상 완성."
+      "summaryKo": "대본 몇 줄을 촬영 없이 83종 씬 카탈로그로 16:9 · 9:16 모션그래픽 영상 완성.",
+      "promptKo": "이 대본으로 촬영 없이 16:9 · 9:16 모션그래픽 영상 만들어 줘.",
+      "promptEn": "Turn this script into a 16:9 and 9:16 motion graphics video without footage."
     },
     {
       "id": "video-motion",
@@ -213,10 +267,13 @@
       "url": "https://github.com/wonseokjung/connect-ai-video-motion",
       "version": "0.3.1",
       "skillName": "connect-ai-video-motion",
+      "skillAliases": ["connect-ai-video-motion"],
       "install": ["npx", "github:wonseokjung/connect-ai-video-motion", "install-skill"],
       "runCommand": "npx github:wonseokjung/connect-ai-video-motion install-skill",
       "summary": "Places 80 body-aware motion graphics around talking-head footage without ever covering your face.",
-      "summaryKo": "얼굴·손을 자동 감지해 빈 공간에만 80종 모션그래픽을 얹어주는 AI 영상 편집 직원."
+      "summaryKo": "얼굴·손을 자동 감지해 빈 공간에만 80종 모션그래픽을 얹어주는 AI 영상 편집 직원.",
+      "promptKo": "내 발표 영상에 얼굴 안 가리게 모션그래픽 얹어 줘.",
+      "promptEn": "Add body-aware motion graphics on top of my talking-head video clip."
     },
     {
       "id": "xr",
@@ -230,27 +287,13 @@
       "url": "https://github.com/wonseokjung/connect-ai-xr",
       "version": "0.1.0",
       "skillName": "connect-ai-xr",
+      "skillAliases": ["connect-ai-xr"],
       "install": ["npx", "github:wonseokjung/connect-ai-xr", "install-skill"],
       "runCommand": "npx github:wonseokjung/connect-ai-xr install-skill",
       "summary": "Builds Three.js WebXR apps with passthrough AR on Meta Quest 3/3S, VR on Quest 2, and desktop 3D.",
-      "summaryKo": "Meta Quest 3 패스스루 AR · VR · 웹 3D 쇼룸을 한 번에 만드는 WebXR 직원."
-    },
-    {
-      "id": "image",
-      "name": "AI Image Director",
-      "nameKo": "AI 이미지 직원",
-      "short": "AI Image",
-      "tag": "FLUX · Local",
-      "category": "studio",
-      "usesBrowser": false,
-      "repo": "wonseokjung/connect-ai-image",
-      "url": "https://github.com/wonseokjung/connect-ai-image",
-      "version": "0.1.0",
-      "skillName": "connect-ai-image",
-      "install": ["npx", "github:wonseokjung/connect-ai-image", "install-skill"],
-      "runCommand": "npx github:wonseokjung/connect-ai-image install-skill",
-      "summary": "Free-first local ComfyUI + FLUX or agent image tool for every platform aspect ratio.",
-      "summaryKo": "로컬 ComfyUI + FLUX 무료 우선, 플랫폼별 썸네일·카드뉴스·배너 일괄 제작."
+      "summaryKo": "Meta Quest 3 패스스루 AR · VR · 웹 3D 쇼룸을 한 번에 만드는 WebXR 직원.",
+      "promptKo": "메타 퀘스트 3에서 패스스루 AR로 열리는 3D 쇼룸 만들어 줘.",
+      "promptEn": "Build a Meta Quest 3 passthrough AR WebXR product showroom."
     },
     {
       "id": "product-photo",
@@ -264,10 +307,13 @@
       "url": "https://github.com/wonseokjung/connect-ai-product-photo",
       "version": "0.1.0",
       "skillName": "connect-ai-product-photo",
+      "skillAliases": ["connect-ai-product-photo"],
       "install": ["npx", "github:wonseokjung/connect-ai-product-photo", "install-skill"],
       "runCommand": "npx github:wonseokjung/connect-ai-product-photo install-skill",
       "summary": "Turns phone product shots into studio commerce photos while preserving crisp original label pixels.",
-      "summaryKo": "폰 사진만 넣으면 원본 라벨 픽셀은 그대로 유지한 채 스튜디오 상품컷 완성."
+      "summaryKo": "폰 사진만 넣으면 원본 라벨 픽셀은 그대로 유지한 채 스튜디오 상품컷 완성.",
+      "promptKo": "이 폴더 상품 사진으로 원본 라벨 살린 쿠팡·인스타 상품컷 만들어 줘.",
+      "promptEn": "Turn these phone product shots into studio photos keeping sharp original labels."
     },
     {
       "id": "localizer",
@@ -281,10 +327,13 @@
       "url": "https://github.com/wonseokjung/connect-ai-localizer",
       "version": "0.1.0",
       "skillName": "connect-ai-localizer",
+      "skillAliases": ["connect-ai-localizer"],
       "install": ["npx", "github:wonseokjung/connect-ai-localizer", "install-skill"],
       "runCommand": "npx github:wonseokjung/connect-ai-localizer install-skill",
       "summary": "Native-grade rewriting (not translation) into English, Japanese, and Spanish in your own voice.",
-      "summaryKo": "단순 번역이 아닌 내 목소리 시트로 영어·일본어·스페인어 네이티브 현지화."
+      "summaryKo": "단순 번역이 아닌 내 목소리 시트로 영어·일본어·스페인어 네이티브 현지화.",
+      "promptKo": "이 한국어 글을 영어·일본어·스페인어 네이티브 말투로 현지화해 줘.",
+      "promptEn": "Rewrite my post natively for English, Japanese, and Spanish in my own voice."
     }
   ],
   "companions": [

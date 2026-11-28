@@ -17,10 +17,16 @@ function runCli(args, env = {}) {
   });
 }
 
-test("registry has all 14 verified AI employees, 2 companions, and valid teams", () => {
+test("registry has 7 browser-powered + 7 studio AI employees, 2 companions, verified prompts, and valid teams", () => {
   assert.equal(REG.employees.length, 14);
   assert.equal(REG.companions.length, 2);
   assert.equal(REG.website, "https://eldobrowser.com");
+  assert.equal(REG.employees.filter((e) => e.usesBrowser).length, 7);
+  assert.equal(REG.employees.filter((e) => !e.usesBrowser).length, 7);
+
+  const hq = REG.employees.find((e) => e.id === "hq");
+  assert.equal(hq.skillName, "aihq-employee");
+  assert.ok(hq.skillAliases.includes("aihq-employee"));
 
   const ids = new Set();
   for (const e of REG.employees) {
@@ -29,6 +35,8 @@ test("registry has all 14 verified AI employees, 2 companions, and valid teams",
     assert.match(e.url, /^https:\/\/github\.com\/wonseokjung\//);
     assert.ok(Array.isArray(e.install) && e.install[0] === "npx", `invalid install cmd for ${e.id}`);
     assert.ok(e.summary && e.summaryKo && e.name && e.nameKo);
+    assert.ok(e.promptKo && e.promptEn, `missing verified prompts for ${e.id}`);
+    assert.ok(Array.isArray(e.skillAliases) && e.skillAliases.includes(e.skillName));
   }
   for (const t of REG.teams) {
     assert.ok(t.members.length > 0);
@@ -38,21 +46,32 @@ test("registry has all 14 verified AI employees, 2 companions, and valid teams",
   }
 });
 
-test("CLI list --json returns all 14 employees and teams cleanly", () => {
+test("CLI list --json, info, and prompts return verified data cleanly", () => {
   const r = runCli(["list", "--json"]);
   assert.equal(r.status, 0, r.stderr);
   const out = JSON.parse(r.stdout);
   assert.equal(out.employees.length, 14);
-  assert.equal(out.teams.length, 5);
+  assert.equal(out.teams.length, 6);
   assert.equal(out.website, "https://eldobrowser.com");
+
+  const info = runCli(["info", "hq", "--json"]);
+  assert.equal(info.status, 0, info.stderr);
+  const hqInfo = JSON.parse(info.stdout);
+  assert.equal(hqInfo.skillName, "aihq-employee");
+  assert.ok(hqInfo.promptKo.length > 5);
+
+  const prompts = runCli(["prompts", "--browser", "--json"]);
+  assert.equal(prompts.status, 0, prompts.stderr);
+  assert.equal(JSON.parse(prompts.stdout).length, 7);
 });
 
-test("CLI hire --team solo-founder --dry-run previews without executing", () => {
-  const r = runCli(["hire", "--team", "solo-founder", "--dry-run"]);
+test("CLI hire --team browser-crew --dry-run previews all 7 browser employees without executing", () => {
+  const r = runCli(["hire", "--team", "browser-crew", "--dry-run"]);
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /HIRE PLAN \(DRY RUN\)/);
+  assert.match(r.stdout, /7 selected/);
   assert.match(r.stdout, /accountant/);
-  assert.match(r.stdout, /marketer/);
+  assert.match(r.stdout, /image/);
 });
 
 test("CLI doctor --json and download succeed cleanly", () => {
@@ -68,7 +87,7 @@ test("CLI doctor --json and download succeed cleanly", () => {
   assert.match(dl.stdout, /ELDO-Windows-x64-Setup\.exe/);
 });
 
-test("SDK discoverEldo gracefully handles missing runtime directory", () => {
+test("SDK discoverEldo and createEldoClient expose crew() cleanly", () => {
   const missing = "/tmp/eldo-nonexistent-test-dir-999999";
   assert.equal(resolveEldoHome(missing), missing);
   const info = discoverEldo({ home: missing });
@@ -77,4 +96,5 @@ test("SDK discoverEldo gracefully handles missing runtime directory", () => {
 
   const client = createEldoClient({ home: missing });
   assert.equal(client.discover().running, false);
+  assert.equal(typeof client.crew, "function");
 });

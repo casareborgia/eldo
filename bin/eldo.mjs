@@ -6,6 +6,8 @@
  * Usage:
  *   npx github:wonseokjung/eldo                     Show ELDO status & all 14 AI Employees
  *   npx github:wonseokjung/eldo list [--json]       List every employee & companion tool
+ *   npx github:wonseokjung/eldo info <id> [--json]  Show verified prompts, repo & install cmd
+ *   npx github:wonseokjung/eldo prompts [--ready]   Print ready-to-paste trigger prompts
  *   npx github:wonseokjung/eldo teams               List curated Autonomous Company teams
  *   npx github:wonseokjung/eldo hire <ids|team>     Hire AI employees (--dry-run | --yes)
  *   npx github:wonseokjung/eldo doctor [--json]     Inspect ELDO browser, agents & skills
@@ -51,8 +53,17 @@ function detectAgentDirs(env = process.env, home = homedir()) {
   ].filter((a) => a.detect.some((d) => existsSync(d)));
 }
 
-function isSkillInstalled(skillName, dirs) {
-  return dirs.some((d) => existsSync(join(d.skills, skillName, "SKILL.md")));
+function installedInAgents(empOrName, dirs) {
+  const names = typeof empOrName === "string"
+    ? [empOrName]
+    : [...new Set([empOrName.skillName, ...(empOrName.skillAliases || [])].filter(Boolean))];
+  return dirs
+    .filter((d) => names.some((n) => existsSync(join(d.skills, n, "SKILL.md"))))
+    .map((d) => d.label);
+}
+
+function isSkillInstalled(empOrName, dirs) {
+  return installedInAgents(empOrName, dirs).length > 0;
 }
 
 function header() {
@@ -65,7 +76,7 @@ function header() {
 function cmdList() {
   const dirs = detectAgentDirs();
   const browser = discoverEldo();
-  const installed = new Set(REG.employees.filter((e) => isSkillInstalled(e.skillName, dirs)).map((e) => e.id));
+  const installed = new Set(REG.employees.filter((e) => isSkillInstalled(e, dirs)).map((e) => e.id));
 
   if (hasFlag("--json")) {
     console.log(JSON.stringify({
@@ -75,7 +86,7 @@ function cmdList() {
       agentsDetected: dirs.map((d) => d.label),
       installedEmployees: [...installed],
       teams: REG.teams,
-      employees: REG.employees,
+      employees: REG.employees.map((e) => ({ ...e, installedIn: installedInAgents(e, dirs), ready: installed.has(e.id) })),
       companions: REG.companions,
     }, null, 2));
     return;
@@ -89,11 +100,12 @@ function cmdList() {
       : dim("Not installed yet → Download free at https://eldobrowser.com");
   console.log(`  ${bold("ELDO Browser")}   ${bState}`);
   console.log(`  ${bold("AI Agents")}      ${dirs.length ? dirs.map((d) => d.label).join(" · ") : dim("None detected yet")}`);
+  console.log(`  ${bold("Crew Ready")}     ${ok(`${installed.size} / ${REG.employees.length}`)} ${dim("installed locally")}`);
   console.log("");
 
   const groups = [
-    ["browser-native", "BROWSER-NATIVE AI EMPLOYEES & HQ (6) — Powered by ELDO"],
-    ["studio", "CREATIVE, MEDIA & GLOBAL STUDIO EMPLOYEES (8)"],
+    ["browser-native", "BROWSER-POWERED AI EMPLOYEES & HQ (7) — Works with ELDO"],
+    ["studio", "CREATIVE, MEDIA & GLOBAL STUDIO EMPLOYEES (7)"],
   ];
   for (const [cat, title] of groups) {
     console.log(`  ${gold("◆")} ${bold(title)}`);
@@ -114,10 +126,84 @@ function cmdList() {
   console.log("");
   console.log(`  ${bold("Quick Commands:")}`);
   console.log(`    ${gold("npx github:wonseokjung/eldo hire --team solo-founder --dry-run")}   ${dim("Preview team install")}`);
-  console.log(`    ${gold("npx github:wonseokjung/eldo hire accountant,marketer --yes")}       ${dim("Hire specific employees")}`);
-  console.log(`    ${gold("npx github:wonseokjung/eldo teams")}                                ${dim("View curated teams")}`);
+  console.log(`    ${gold("npx github:wonseokjung/eldo info marketer")}                        ${dim("Inspect repo & real prompts")}`);
+  console.log(`    ${gold("npx github:wonseokjung/eldo prompts --ready")}                      ${dim("Prompts for installed crew")}`);
   console.log(`    ${gold("npx github:wonseokjung/eldo download")}                             ${dim("Download ELDO macOS/Win")}`);
   console.log("");
+}
+
+function cmdInfo() {
+  const id = rest.find((a) => !a.startsWith("-"));
+  if (!id) {
+    console.error("Usage: npx github:wonseokjung/eldo info <employee-id> [--json]");
+    console.error(`Valid IDs: ${REG.employees.map((e) => e.id).join(", ")}`);
+    process.exit(1);
+  }
+  const emp = REG.employees.find((e) => e.id === id || e.skillName === id || (e.skillAliases || []).includes(id));
+  if (!emp) {
+    console.error(`Unknown employee "${id}". Valid IDs: ${REG.employees.map((e) => e.id).join(", ")}`);
+    process.exit(1);
+  }
+  const dirs = detectAgentDirs();
+  const agents = installedInAgents(emp, dirs);
+  const payload = { ...emp, ready: agents.length > 0, installedIn: agents };
+  if (hasFlag("--json")) {
+    console.log(JSON.stringify(payload, null, 2));
+    return;
+  }
+  header();
+  console.log(`  ${gold("◆")} ${bold(emp.name)} ${dim(`(${emp.nameKo})`)}`);
+  console.log(`    ${bold("ID")}          ${amber(emp.id)}   ${dim(`v${emp.version} · ${emp.usesBrowser ? "Browser-Powered (ELDO)" : "Studio"}`)}`);
+  console.log(`    ${bold("Status")}      ${agents.length ? ok(`Ready (${agents.join(" · ")})`) : dim("Not installed yet")}`);
+  console.log(`    ${bold("Skill Dir")}   ${emp.skillName}`);
+  console.log(`    ${bold("GitHub")}      ${emp.url}`);
+  console.log(`    ${bold("Summary")}     ${emp.summary}`);
+  console.log(`    ${bold("설명")}        ${emp.summaryKo}`);
+  console.log("");
+  console.log(`  ${bold("Verified Trigger Prompts (paste into Claude Code / Antigravity / Cursor):")}`);
+  console.log(`    ${gold("KO")}  “${emp.promptKo}”`);
+  console.log(`    ${gold("EN")}  “${emp.promptEn}”`);
+  console.log("");
+  console.log(`  ${bold("Hire Command:")}`);
+  console.log(`    ${gold(`npx github:wonseokjung/eldo hire ${emp.id} --yes`)}`);
+  console.log(`    ${dim(`or directly: ${emp.runCommand}`)}`);
+  console.log("");
+}
+
+function cmdPrompts() {
+  const dirs = detectAgentDirs();
+  let items = REG.employees.map((e) => ({
+    ...e,
+    ready: isSkillInstalled(e, dirs),
+    installedIn: installedInAgents(e, dirs),
+  }));
+  if (hasFlag("--browser")) items = items.filter((e) => e.usesBrowser);
+  if (hasFlag("--studio")) items = items.filter((e) => !e.usesBrowser);
+  if (hasFlag("--ready")) items = items.filter((e) => e.ready);
+
+  if (hasFlag("--json")) {
+    console.log(JSON.stringify(items.map((e) => ({
+      id: e.id, name: e.name, nameKo: e.nameKo, ready: e.ready, usesBrowser: e.usesBrowser,
+      promptKo: e.promptKo, promptEn: e.promptEn, url: e.url,
+    })), null, 2));
+    return;
+  }
+
+  header();
+  console.log(`  ${gold("◆")} ${bold(`VERIFIED AI EMPLOYEE PROMPTS (${items.length})`)}`);
+  console.log("");
+  if (!items.length) {
+    console.log(`    ${dim("No matching installed employees yet. Run: npx github:wonseokjung/eldo hire --team solo-founder --yes")}`);
+    console.log("");
+    return;
+  }
+  for (const e of items) {
+    const mark = e.ready ? ok("● Ready") : dim("○ +Hire");
+    console.log(`    ${amber(e.id.padEnd(14))} ${bold(e.name.padEnd(26))} ${mark}`);
+    console.log(`    ${" ".repeat(14)} ${gold("KO")}  “${e.promptKo}”`);
+    console.log(`    ${" ".repeat(14)} ${dim("EN")}  “${e.promptEn}”`);
+    console.log("");
+  }
 }
 
 function cmdTeams() {
@@ -208,7 +294,7 @@ function cmdHire() {
       shell: process.platform === "win32",
     });
     if (r.status === 0) {
-      console.log(`    ${ok("✓")} ${e.name} ready\n`);
+      console.log(`    ${ok("✓")} ${e.name} ready — try: “${e.promptKo}”\n`);
       passed++;
     } else {
       console.error(`    ! ${e.name} exited with status ${r.status ?? 1} (run manually: ${e.runCommand})\n`);
@@ -227,7 +313,7 @@ function cmdDoctor() {
   const nodeMajor = Number(process.versions.node.split(".")[0]);
   const dirs = detectAgentDirs();
   const browser = discoverEldo();
-  const installed = REG.employees.filter((e) => isSkillInstalled(e.skillName, dirs)).map((e) => e.id);
+  const installed = REG.employees.filter((e) => isSkillInstalled(e, dirs)).map((e) => e.id);
   const eldoSkillInstalled = isSkillInstalled("eldo-browser", dirs) || isSkillInstalled("connect-ai-browser", dirs);
 
   const report = {
@@ -298,6 +384,8 @@ function cmdHelp() {
   console.log(`    npx github:wonseokjung/eldo <command> [options]\n`);
   console.log(`  ${bold("COMMANDS")}`);
   console.log(`    ${amber("list [--json]")}                       Browse all 14 open-source AI Employees & tools`);
+  console.log(`    ${amber("info <id> [--json]")}                  Inspect one employee's repo, status & verified prompts`);
+  console.log(`    ${amber("prompts [--browser|--studio|--ready]")} Print copy-paste trigger prompts from SKILL.md`);
   console.log(`    ${amber("teams [--json]")}                      View curated Autonomous Company starter teams`);
   console.log(`    ${amber("hire <ids|--team name|--all>")}        Hire AI employees (--dry-run default, --yes to run)`);
   console.log(`    ${amber("doctor [--json]")}                     Check ELDO browser, coding agents & installed skills`);
@@ -308,6 +396,8 @@ function cmdHelp() {
 
 switch (cmd) {
   case "list": cmdList(); break;
+  case "info": cmdInfo(); break;
+  case "prompts": cmdPrompts(); break;
   case "teams": cmdTeams(); break;
   case "hire": case "install": cmdHire(); break;
   case "doctor": cmdDoctor(); break;
