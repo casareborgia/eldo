@@ -417,16 +417,14 @@ function cmdHire() {
   }
   console.log("");
 
-  const npxBin = process.platform === "win32" ? "npx.cmd" : "npx";
   let passed = 0;
   let failed = 0;
   for (const e of selected) {
     console.log(`  ${gold("→")} Hiring ${bold(white(e.name))} ${dim(`(${e.repo})`)}…`);
     const [, ...npxArgs] = e.install;
-    const r = spawnSync(npxBin, ["--yes", ...npxArgs], {
-      stdio: "inherit",
-      shell: process.platform === "win32",
-    });
+    const r = process.platform === "win32"
+      ? spawnSync("cmd.exe", ["/d", "/s", "/c", "npx", "--yes", ...npxArgs], { stdio: "inherit" })
+      : spawnSync("npx", ["--yes", ...npxArgs], { stdio: "inherit" });
     if (r.status === 0) {
       console.log(`    ${ok("✓")} ${e.name} ready — try: “${e.promptKo}”\n`);
       passed++;
